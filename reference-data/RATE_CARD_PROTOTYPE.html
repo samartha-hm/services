@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Studio — Services, Pricing & Order Builder</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Top Studio Header -->
+    <header class="no-print bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">
+          <span>Full-Service Digital Studio</span>
+          <span>•</span>
+          <span>Web · Social · Design · Video</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Transparent Pricing &amp; Project Order Builder
+        </h1>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          Show clients clear packages, assemble a custom quote in seconds, and dispatch straight to WhatsApp (+91 82965 07938).
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <a
+          href="https://simply1git.github.io/pradya-cafe-house/"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-bold hover:opacity-90 transition-opacity"
+        >
+          <span>Live Demo: Pradya Cafe House ↗</span>
+        </a>
+        <button
+          id="open-quote-scroll"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition-opacity"
+        >
+          <span>Order Bag</span>
+          <span id="header-count" class="px-2 py-0.5 rounded-full bg-[var(--background)] text-[var(--foreground)] font-mono text-xs">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="no-print flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]" role="tablist">
+      <button type="button" data-tab="bundles" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+        1. Growth Bundles (Save 20%)
+      </button>
+      <button type="button" data-tab="ratecard" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">
+        2. Individual Service Pricing
+      </button>
+      <button type="button" data-tab="flyer" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">
+        3. Upgraded Client Flyer (Print / Share)
+      </button>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left 8 Cols: Active Tab View -->
+      <main class="lg:col-span-8 min-w-0 space-y-6">
+
+        <!-- TAB 1: BUNDLES -->
+        <section id="tab-bundles" class="tab-panel space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold tracking-tight">All-in-One Agency Bundles</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Built for businesses wanting websites, content, and leads handled together.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--success)] text-xs font-bold">
+              Bundle Discount Applied
+            </span>
+          </div>
+
+          <div id="bundles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+          <!-- Comparison Matrix -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+            <h3 class="text-sm font-bold">Why Businesses Choose Our Bundles</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+                <p class="font-bold">50% Advance Milestone</p>
+                <p class="text-[var(--muted-foreground)] mt-1">Pay half to start, balance after live staging preview approval.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+                <p class="font-bold">2 Free Revision Rounds</p>
+                <p class="text-[var(--muted-foreground)] mt-1">Structured feedback cycles so launches stay crisp and on schedule.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+                <p class="font-bold">Zero Hosting Headaches</p>
+                <p class="text-[var(--muted-foreground)] mt-1">Free fast SSL deployment via GitHub Pages, Cloudflare, or Vercel.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: INDIVIDUAL SERVICES -->
+        <section id="tab-ratecard" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
+            <button type="button" data-cat="all" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">All 4 Services</button>
+            <button type="button" data-cat="web" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">Web Development</button>
+            <button type="button" data-cat="social" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">Social Media</button>
+            <button type="button" data-cat="design" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">Graphic Design</button>
+            <button type="button" data-cat="video" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">Video Editing</button>
+          </div>
+
+          <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- TAB 3: UPGRADED PRINT/SHARE FLYER -->
+        <section id="tab-flyer" class="tab-panel hidden space-y-4">
+          <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+            <div>
+              <h2 class="text-sm font-bold">Upgraded Client Service Sheet</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Clean typography, zero trailing commas, and clear pricing anchors ready to print or save as PDF.</p>
+            </div>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+              Print / Save as PDF
+            </button>
+          </div>
+
+          <!-- Printable Clean Service Card -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[var(--border)]">
+              <div class="space-y-2 max-w-xl">
+                <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">End-to-End Digital Growth Partner</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  Build, Polish &amp; Scale Your Online Presence.
+                </h2>
+                <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                  Whether you need a high-converting website, consistent organic social media growth, or scroll-stopping reels and brand visuals, we handle the entire pipeline — saving you time and bringing more leads.
+                </p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] shrink-0">
+                <p class="text-xs text-[var(--muted-foreground)] font-semibold">Direct Inquiries &amp; Orders</p>
+                <p class="text-base font-mono font-bold mt-0.5">+91 82965 07938</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-bold">01 · Web Development</h3>
+                  <span class="text-xs font-mono font-bold text-[var(--accent)]">From ₹7,999</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc list-inside">
+                  <li>Fast, mobile-first business websites &amp; portfolios</li>
+                  <li>WhatsApp Order Trays, Maps &amp; instant lead capture</li>
+                  <li>Complete UI redesigns &amp; speed optimization</li>
+                  <li>Zero missed visitors with 24/7 cloud hosting</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-bold">02 · Social Media Growth</h3>
+                  <span class="text-xs font-mono font-bold text-[var(--accent)]">From ₹6,999/mo</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc list-inside">
+                  <li>Complete organic growth for Instagram, Facebook &amp; LinkedIn</li>
+                  <li>Monthly content calendars &amp; campaign planning</li>
+                  <li>Caption hooks &amp; targeted hashtag strategy</li>
+                  <li>Consistent audience engagement &amp; reporting</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-bold">03 · Graphic Design</h3>
+                  <span class="text-xs font-mono font-bold text-[var(--accent)]">From ₹499</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc list-inside">
+                  <li>Custom brand logos &amp; visual identity kits</li>
+                  <li>High-retention social media carousels</li>
+                  <li>Click-worthy YouTube thumbnails &amp; event posters</li>
+                  <li>Clean investor &amp; client sales pitch decks</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-bold">04 · Video Editing</h3>
+                  <span class="text-xs font-mono font-bold text-[var(--accent)]">From ₹799/reel</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc list-inside">
+                  <li>Raw clips or ideas turned into crisp Reels &amp; Shorts</li>
+                  <li>Engaging long-form YouTube editing &amp; pacing</li>
+                  <li>Performance ad creatives with hook variations</li>
+                  <li>Custom motion transitions, SFX &amp; kinetic captions</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-bold">Kickstart Bundle (Website + Logo + 5 Graphics + 2 Reels)</p>
+                <p class="text-xs opacity-90">Special bundled launch rate — save ₹2,400+ vs individual services</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-lg font-mono font-extrabold">₹11,999</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Right 4 Cols: Interactive Order & Proposal Builder -->
+      <aside id="quote-panel" class="no-print lg:col-span-4 min-w-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4 lg:sticky lg:top-4">
+        <div class="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-base font-bold">Client Order &amp; Quote Slip</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Select packages on the left to build a quote</p>
+          </div>
+          <button id="clear-quote" type="button" class="text-xs font-semibold text-[var(--error)] hover:underline hidden">
+            Clear
+          </button>
+        </div>
+
+        <div id="quote-items" class="space-y-2.5">
+          <p class="text-xs text-[var(--muted-foreground)] py-6 text-center bg-[var(--content)] rounded-xl border border-dashed border-[var(--border)]">
+            No items selected yet. Tap <strong>+ Add</strong> on any bundle or service.
+          </p>
+        </div>
+
+        <!-- Totals -->
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-[var(--muted-foreground)]">One-Time Build Total</span>
+            <span id="total-onetime" class="font-mono font-bold">₹0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-[var(--muted-foreground)]">Monthly Retainer Total</span>
+            <span id="total-monthly" class="font-mono font-bold">₹0/mo</span>
+          </div>
+          <div class="pt-2 mt-1 border-t border-[var(--border)] flex items-center justify-between text-sm font-extrabold">
+            <span>50% Advance Due</span>
+            <span id="total-advance" class="font-mono text-[var(--accent)]">₹0</span>
+          </div>
+        </div>
+
+        <!-- Client Info -->
+        <div class="space-y-3">
+          <div>
+            <label for="client-name" class="block text-xs font-semibold mb-1">Client / Business Name *</label>
+            <input id="client-name" type="text" placeholder="e.g. Aroma Cafe / Rahul" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="client-phone" class="block text-xs font-semibold mb-1">Client WhatsApp / Phone</label>
+            <input id="client-phone" type="tel" placeholder="Optional 10-digit number" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="client-notes" class="block text-xs font-semibold mb-1">Project Notes / Deadline</label>
+            <textarea id="client-notes" rows="2" placeholder="e.g. Launch in 5 days, need Instagram Reels + Order Website" class="w-full p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs resize-none focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+          </div>
+        </div>
+
+        <div id="status-msg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl border"></div>
+
+        <!-- Actions -->
+        <div class="space-y-2 pt-1">
+          <button id="send-whatsapp" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition-opacity">
+            Send Order on WhatsApp (+91 82965 07938)
+          </button>
+          <button id="copy-proposal" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold hover:opacity-90 transition-opacity">
+            Copy Quote Text for Client
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    const BUNDLES = [
+      {
+        id: 'bundle-kickstart',
+        name: 'Business Kickstart',
+        billing: 'onetime',
+        price: 11999,
+        saveText: 'Save ₹2,400',
+        timeline: '4–5 Days',
+        desc: 'Complete launch kit for cafes, clinics, salons, and local businesses.',
+        features: [
+          'Launch Hub Website (Maps + WhatsApp + vCard)',
+          'Custom Brand Logo + Color Palette',
+          '5 Custom Launch Posters / Carousels',
+          '2 High-Retention Launch Reels'
+        ],
+        popular: false
+      },
+      {
+        id: 'bundle-growth',
+        name: 'Monthly Growth Partner',
+        billing: 'monthly',
+        price: 16999,
+        saveText: 'Most Popular · Save ₹3,000+',
+        timeline: 'Monthly Retainer',
+        desc: 'Your complete outsourced social media, reels, and design studio.',
+        features: [
+          'IG + FB Full Organic Management',
+          '8 Edited Reels / Shorts with Captions',
+          '12 Branded Posts & Story Highlights',
+          'Monthly Website Updates Included'
+        ],
+        popular: true
+      },
+      {
+        id: 'bundle-scale',
+        name: 'Full Brand Scale',
+        billing: 'onetime',
+        price: 29999,
+        saveText: 'Mo 1 Complete · ₹19,999/mo after',
+        timeline: '7 Days Launch + Monthly',
+        desc: 'Interactive Ordering Website + Omni-channel Social + Reels & Ads.',
+        features: [
+          'Order/Booking Engine Site (Like Pradya Cafe)',
+          'Custom Logo Kit + IG / FB / LinkedIn',
+          '12 Edited Reels + 4 Ad Hook Variations',
+          'Bi-Weekly Strategy & Lead Optimization'
+        ],
+        popular: false
+      }
+    ];
+
+    const SERVICES = [
+      // Web Development
+      { id: 'web-launch', cat: 'web', name: 'Launch Hub Website (1-Page)', billing: 'onetime', price: 7999, meta: '2–3 Days', desc: 'Responsive UI, Google Map, live IST hours, vCard, WhatsApp form & SSL hosting.' },
+      { id: 'web-order', cat: 'web', name: 'Order / Booking Engine Site', billing: 'onetime', price: 14999, meta: '4–5 Days · Best Seller', desc: 'Interactive catalog, preference chips, slide-over WhatsApp Order Slip & review wall.' },
+      { id: 'web-multi', cat: 'web', name: 'Multi-Page Authority Site (5 Pages)', billing: 'onetime', price: 22999, meta: '7–10 Days', desc: 'Full 5-page architecture with technical SEO, analytics & lead funnels.' },
+      { id: 'web-redesign', cat: 'web', name: 'Website Redesign & Speed Fix', billing: 'onetime', price: 9999, meta: '3–4 Days', desc: 'Modern UI overhaul, mobile layout repair & crisp visual polish.' },
+      { id: 'web-care', cat: 'web', name: 'Site Care & Domain Hosting Setup', billing: 'monthly', price: 1499, meta: 'Monthly', desc: 'Custom domain linking, uptime monitoring & monthly text/price updates.' },
+
+      // Social Media
+      { id: 'soc-starter', cat: 'social', name: 'Social Organic Starter (IG or FB)', billing: 'monthly', price: 6999, meta: '12 Posts/mo', desc: 'Content calendar, 8 graphics + 4 reels, captions & hashtag strategy.' },
+      { id: 'soc-growth', cat: 'social', name: 'Social Growth Studio (IG + FB)', billing: 'monthly', price: 12999, meta: '20 Posts/mo · Popular', desc: '10 carousels/graphics, 8 reels, 3x/wk stories, engagement & monthly report.' },
+      { id: 'soc-authority', cat: 'social', name: 'Brand Authority (IG + FB + LinkedIn)', billing: 'monthly', price: 19999, meta: '28+ Posts/mo', desc: 'Multi-platform growth including LinkedIn authority & daily community engagement.' },
+
+      // Graphic Design
+      { id: 'gfx-logo', cat: 'design', name: 'Custom Logo + Mini Brand Kit', billing: 'onetime', price: 3999, meta: '3 Concepts', desc: '3 custom logo concepts, 2 revisions, SVG/PNG exports & palette sheet.' },
+      { id: 'gfx-carousel', cat: 'design', name: 'Social Carousels (Pack of 5)', billing: 'onetime', price: 2499, meta: '₹599 single', desc: '5 multi-slide IG/LinkedIn carousels structured for saves and shares.' },
+      { id: 'gfx-thumb', cat: 'design', name: 'Thumbnails / Posters (Pack of 5)', billing: 'onetime', price: 1999, meta: '₹499 single', desc: 'High-CTR YouTube thumbnails or promotional posters/flyers.' },
+      { id: 'gfx-deck', cat: 'design', name: 'Sales / Investor Pitch Deck', billing: 'onetime', price: 6499, meta: '10–12 Slides', desc: 'Visual storytelling, charts, clean layout & print/share PDF export.' },
+
+      // Video Editing
+      { id: 'vid-reel', cat: 'video', name: 'Single Reel / YouTube Short Edit', billing: 'onetime', price: 799, meta: 'Up to 60s', desc: 'Hook pacing, kinetic captions, smooth transitions, SFX & color grade.' },
+      { id: 'vid-reel10', cat: 'video', name: 'Batch Reels Pack (10 Reels)', billing: 'onetime', price: 5999, meta: 'Save ₹1,990', desc: '10 short-form edits styled cleanly for IG Reels, Shorts & Meta Ads.' },
+      { id: 'vid-yt', cat: 'video', name: 'Long-Form YouTube Video Edit', billing: 'onetime', price: 2999, meta: 'Up to 15m + Thumb', desc: 'Pacing, B-roll, motion callouts, audio cleanup + custom thumbnail.' },
+      { id: 'vid-ad', cat: 'video', name: 'Performance Ad Creative Cut', billing: 'onetime', price: 1499, meta: '15–30s + 2 Hooks', desc: 'Direct-response ad cut with 2 opening hooks for Meta/YouTube testing.' }
+    ];
+
+    const catalogMap = Object.fromEntries([...BUNDLES, ...SERVICES].map(item => [item.id, item]));
+    let cart = {};
+    let activeCat = 'all';
+
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
+    }
+
+    function showStatus(msg, isError) {
+      const box = document.getElementById('status-msg');
+      box.textContent = msg;
+      box.className = 'text-xs font-semibold px-3 py-2 rounded-xl border ' + (
+        isError
+          ? 'text-[var(--error)] bg-[var(--content)] border-[var(--error)]'
+          : 'text-[var(--success)] bg-[var(--content)] border-[var(--success)]'
+      );
+      box.classList.remove('hidden');
+    }
+
+    function renderBundles() {
+      const grid = document.getElementById('bundles-grid');
+      grid.innerHTML = BUNDLES.map(b => {
+        const qty = cart[b.id] || 0;
+        return `
+          <article class="bg-[var(--card)] border ${b.popular ? 'border-[var(--primary)]' : 'border-[var(--border)]'} rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${b.popular ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">
+                  ${b.saveText}
+                </span>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold">${b.name}</h3>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">${b.desc}</p>
+              </div>
+              <div class="pt-1">
+                <span class="text-2xl font-mono font-extrabold">${formatINR(b.price)}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">${b.billing === 'monthly' ? '/mo' : ' one-time'}</span>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Delivery: ${b.timeline}</p>
+              </div>
+              <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+                ${b.features.map(f => `<li>✓ ${f}</li>`).join('')}
+              </ul>
+            </div>
+            <button type="button" onclick="addToCart('${b.id}')" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold ${qty > 0 ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--primary)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'} hover:opacity-90 transition-opacity">
+              ${qty > 0 ? `Added (${qty}) — Add Another` : `+ Select Bundle`}
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      const items = activeCat === 'all' ? SERVICES : SERVICES.filter(s => s.cat === activeCat);
+      grid.innerHTML = items.map(s => {
+        const qty = cart[s.id] || 0;
+        return `
+          <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-bold leading-snug">${s.name}</h3>
+                <span class="font-mono text-xs font-bold text-[var(--accent)] shrink-0">
+                  ${formatINR(s.price)}${s.billing === 'monthly' ? '/mo' : ''}
+                </span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${s.desc}</p>
+            </div>
+            <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${s.meta}</span>
+              <button type="button" onclick="addToCart('${s.id}')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${qty > 0 ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--primary)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'} hover:opacity-90">
+                ${qty > 0 ? `In Quote (${qty}) +` : `+ Add`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+      const count = entries.reduce((sum, [, qty]) => sum + qty, 0);
+      document.getElementById('header-count').textContent = count;
+      document.getElementById('clear-quote').classList.toggle('hidden', count === 0);
+
+      const container = document.getElementById('quote-items');
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <p class="text-xs text-[var(--muted-foreground)] py-6 text-center bg-[var(--content)] rounded-xl border border-dashed border-[var(--border)]">
+            No items selected yet. Tap <strong>+ Add</strong> on any bundle or service.
+          </p>
+        `;
+        document.getElementById('total-onetime').textContent = '₹0';
+        document.getElementById('total-monthly').textContent = '₹0/mo';
+        document.getElementById('total-advance').textContent = '₹0';
+        return;
+      }
+
+      let oneTime = 0;
+      let monthly = 0;
+
+      container.innerHTML = entries.map(([id, qty]) => {
+        const item = catalogMap[id];
+        const lineTotal = item.price * qty;
+        if (item.billing === 'monthly') monthly += lineTotal;
+        else oneTime += lineTotal;
+
+        return `
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold truncate">${item.name}</p>
+              <p class="text-xs font-mono text-[var(--muted-foreground)]">
+                ${formatINR(item.price)}${item.billing === 'monthly' ? '/mo' : ''} × ${qty}
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateQty('${id}', -1)" class="w-7 h-7 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold">-</button>
+              <span class="w-5 text-center font-mono text-xs font-bold">${qty}</span>
+              <button type="button" onclick="updateQty('${id}', 1)" class="w-7 h-7 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const advanceDue = Math.round(oneTime * 0.5) + monthly;
+      document.getElementById('total-onetime').textContent = formatINR(oneTime);
+      document.getElementById('total-monthly').textContent = `${formatINR(monthly)}/mo`;
+      document.getElementById('total-advance').textContent = formatINR(advanceDue);
+    }
+
+    window.addToCart = function(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderBundles();
+      renderServices();
+      renderCart();
+      document.getElementById('status-msg').classList.add('hidden');
+    };
+
+    window.updateQty = function(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderBundles();
+      renderServices();
+      renderCart();
+    };
+
+    function buildQuoteText() {
+      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      const clientName = document.getElementById('client-name').value.trim();
+      const clientPhone = document.getElementById('client-phone').value.trim();
+      const notes = document.getElementById('client-notes').value.trim();
+
+      let oneTime = 0;
+      let monthly = 0;
+      const lines = entries.map(([id, qty], i) => {
+        const item = catalogMap[id];
+        const total = item.price * qty;
+        if (item.billing === 'monthly') monthly += total;
+        else oneTime += total;
+        return `${i + 1}. ${item.name} x${qty} — ${formatINR(total)}${item.billing === 'monthly' ? '/mo' : ''}`;
+      });
+
+      const advance = Math.round(oneTime * 0.5) + monthly;
+      return [
+        '*PROJECT ORDER & PROPOSAL SLIP*',
+        '────────────────────────',
+        `👤 *Client / Brand:* ${clientName}`,
+        clientPhone ? `📞 *Phone:* ${clientPhone}` : null,
+        '',
+        '*Selected Scope:*',
+        ...lines,
+        '────────────────────────',
+        oneTime > 0 ? `💼 *One-Time Build:* ${formatINR(oneTime)}` : null,
+        monthly > 0 ? `🔄 *Monthly Retainer:* ${formatINR(monthly)}/mo` : null,
+        `💳 *Advance to Start (50% Build + Monthly):* ${formatINR(advance)}`,
+        notes ? `📝 *Notes:* ${notes}` : null,
+        '',
+        'Terms: 2 revision rounds included. Hosted cleanly with SSL.'
+      ].filter(Boolean).join('\n');
+    }
+
+    function validateBeforeSend() {
+      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      if (entries.length === 0) {
+        showStatus('Please add at least one bundle or service first.', true);
+        return false;
+      }
+      const name = document.getElementById('client-name').value.trim();
+      if (!name) {
+        showStatus('Please enter the Client or Business Name.', true);
+        return false;
+      }
+      return true;
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + target).classList.remove('hidden');
+
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isMe = b === btn;
+          b.className = isMe
+            ? 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]';
+        });
+      });
+    });
+
+    // Category switching
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          const isMe = b === btn;
+          b.className = isMe
+            ? 'cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]';
+        });
+        renderServices();
+      });
+    });
+
+    document.getElementById('clear-quote').addEventListener('click', () => {
+      cart = {};
+      renderBundles();
+      renderServices();
+      renderCart();
+      showStatus('Quote slip cleared.', false);
+    });
+
+    document.getElementById('open-quote-scroll').addEventListener('click', () => {
+      document.getElementById('quote-panel').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('send-whatsapp').addEventListener('click', () => {
+      if (!validateBeforeSend()) return;
+      const text = encodeURIComponent(buildQuoteText());
+      window.open(`https://wa.me/918296507938?text=${text}`, '_blank', 'noopener,noreferrer');
+      showStatus('Order slip opened in WhatsApp!', false);
+    });
+
+    document.getElementById('copy-proposal').addEventListener('click', async () => {
+      if (!validateBeforeSend()) return;
+      try {
+        await navigator.clipboard.writeText(buildQuoteText());
+        showStatus('Formatted proposal copied! Paste it into WhatsApp or email for your client.', false);
+      } catch {
+        showStatus('Clipboard permission blocked — use Send on WhatsApp directly.', true);
+      }
+    });
+
+    // Initial render
+    renderBundles();
+    renderServices();
+    renderCart();
+  </script>
+</body>
+</html>
