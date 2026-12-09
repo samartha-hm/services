@@ -1,60 +1,63 @@
 /**
  * Combined Launch & Retainer Bundles (INR)
- * All standalone comparisons reconcile directly with src/data/services.js.
+ * All standalone comparisons match src/data/services.js exactly.
  */
 export const BUNDLES = [
   {
     id: 'kickstart',
     name: 'Business Kickstart',
     tag: 'One-Time Launch',
-    price: 11999,
+    comparePrice: 17295,
+    price: 13999,
     priceUnit: '',
-    savingsNote: '₹15,595 value separately (Save ₹3,596) · Est. 5–7 days',
-    idealFor: 'Great for cafes, clinics, salons & local businesses getting online fast.',
+    savingsNote: 'Save ₹3,296 · Est. 5–7 days after brief',
+    idealFor: 'Ideal for new cafes, clinics, salons & local brands launching cleanly.',
     features: [
       'Launch Hub Website (mobile-first + WhatsApp contact)',
       'Custom Logo + Mini Color & Font Kit',
-      '5 Launch Posters or Social Carousels',
+      '5 Launch Promo Posters / Thumbnails',
       '2 Edited Launch Reels (from your raw clips)',
     ],
     featured: false,
     enquiryMessage:
-      "Hi! I'm interested in the Business Kickstart package (₹11,999). Please share next steps.",
+      "Hi! I'm interested in the Business Kickstart package (₹13,999). Please share next steps.",
   },
   {
     id: 'growth',
     name: 'Monthly Growth Partner',
     tag: 'Most Popular',
-    price: 16999,
+    comparePrice: 19594,
+    price: 17499,
     priceUnit: '/mo',
-    savingsNote: '₹18,892 value separately (Save ₹1,893/mo) · Monthly plan',
-    idealFor: 'Consistent content, reels, design, and website upkeep every month.',
+    savingsNote: 'Save ₹2,095/mo · Ongoing monthly plan',
+    idealFor: 'Your complete monthly content, reels, design & website care engine.',
     features: [
       'IG + FB Organic Management (Mon–Sat posting & triage)',
-      '12 Edited Reels / Shorts (from your clips, captions & SFX)',
+      '8 Edited Reels / Shorts (from your clips, captions & SFX)',
       '12 Branded Graphics / Carousels + Highlights',
-      'Monthly Website Updates & Care Retainer included',
+      'Monthly Website Care & Updates included',
     ],
     featured: true,
     enquiryMessage:
-      "Hi! I'd like to discuss the Monthly Growth Partner plan (₹16,999/mo) for my business.",
+      "Hi! I'd like to discuss the Monthly Growth Partner plan (₹17,499/mo) for my business.",
   },
   {
     id: 'scale',
     name: 'Full Brand Scale',
     tag: 'Launch + Growth',
-    price: 29999,
+    comparePrice: 45595,
+    price: 31999,
     priceUnit: ' mo 1',
-    savingsNote: '₹38,997+ Month 1 value · Optional ₹19,999/mo renewal',
-    idealFor: 'WhatsApp ordering/booking website plus daily multi-channel growth.',
+    savingsNote: 'Save ₹13,596 in Month 1 · ₹21,999/mo renewal optional',
+    idealFor: 'Full WhatsApp ordering/booking site plus multi-channel growth & ad hooks.',
     features: [
       'WhatsApp Order / Booking Website (like Pradya Cafe House)',
       'Custom Logo Kit + IG / FB / LinkedIn Management (Mon–Sat)',
-      '12 Edited Reels + 4 Ad Hook Cuts (from your clips)',
+      '8 Edited Reels + 2 Performance Ad Hook Cuts',
       'Bi-weekly progress & strategy check-ins',
     ],
     featured: false,
     enquiryMessage:
-      "Hi! I'd like to enquire about the Full Brand Scale package (₹29,999 Month 1).",
+      "Hi! I'd like to enquire about the Full Brand Scale package (₹31,999 Month 1).",
   },
 ];

@@ -1,5 +1,12 @@
 import { SITE_CONFIG } from '../data/siteConfig';
 
+const FOOTER_LINKS = [
+  { href: '#services', label: 'Services' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#work', label: 'Work' },
+  { href: '#contact', label: 'Contact' },
+];
+
 export default function Footer() {
   const activeSocials = SITE_CONFIG.socialLinks.filter((item) => Boolean(item.url));
 
@@ -15,6 +22,15 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-5">
+          {FOOTER_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              {link.label}
+            </a>
+          ))}
           {activeSocials.map((link) => (
             <a
               key={link.id}

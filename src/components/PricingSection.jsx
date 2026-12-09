@@ -16,8 +16,8 @@ export default function PricingSection() {
             Packages &amp; Pricing
           </h2>
           <p className="mt-2.5 text-base text-muted">
-            Simple combined packages if you want everything handled together, or pick individual
-            services below. Click any plan to enquire directly on WhatsApp.
+            Save when bundling services together, or start with a single deliverable below. Click
+            any package to message directly on WhatsApp.
           </p>
         </div>
 
@@ -51,12 +51,18 @@ export default function PricingSection() {
                     </span>
                   </div>
 
-                  <div className="mt-4 flex items-baseline gap-1.5">
+                  <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                     <span className="font-mono text-3xl font-bold tabular-nums tracking-tight text-ink">
                       {formatINR(bundle.price)}
                     </span>
                     {bundle.priceUnit && (
                       <span className="text-sm font-medium text-muted">{bundle.priceUnit}</span>
+                    )}
+                    {bundle.comparePrice && (
+                      <span className="font-mono text-xs tabular-nums text-muted">
+                        <span className="visually-hidden">Standalone value </span>
+                        <s>{formatINR(bundle.comparePrice)}</s>
+                      </span>
                     )}
                   </div>
                   <p className="mt-1 text-xs font-medium text-forest-700">{bundle.savingsNote}</p>

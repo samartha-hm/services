@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ServicesSection from './components/ServicesSection';
@@ -6,21 +5,8 @@ import PricingSection from './components/PricingSection';
 import WorkSection from './components/WorkSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import Toast from './components/Toast';
 
 export default function App() {
-  const [toast, setToast] = useState(null);
-
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 4000);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
-
-  function notify(message, variant = 'success') {
-    setToast({ message, variant });
-  }
-
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Navbar />
@@ -29,10 +15,9 @@ export default function App() {
         <ServicesSection />
         <PricingSection />
         <WorkSection />
-        <ContactSection onNotify={notify} />
+        <ContactSection />
       </main>
       <Footer />
-      <Toast toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );
 }
