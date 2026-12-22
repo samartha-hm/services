@@ -1,8 +1,15 @@
 import { ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_ITEMS } from '../data/portfolio';
 import { VERIFIED_REVIEWS } from '../data/reviews';
+import { SITE_CONFIG } from '../data/siteConfig';
+import { buildWhatsAppUrl } from '../utils/links';
 
 export default function WorkSection() {
+  const sampleRequestHref = buildWhatsAppUrl(
+    SITE_CONFIG.whatsappNumberRaw,
+    'Hi! Could you share a few recent Video Editing, Graphic Design, or Social Media samples relevant to my business?'
+  );
+
   return (
     <section id="work" className="scroll-mt-20 border-b border-hairline">
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 sm:py-20">
@@ -58,7 +65,7 @@ export default function WorkSection() {
                       rel="noopener noreferrer"
                       className="inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-forest-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-forest-800"
                     >
-                      <span>Visit Live Website</span>
+                      <span>{project.ctaLabel || 'Visit Live Website'}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                   )}
@@ -77,7 +84,9 @@ export default function WorkSection() {
         <p className="mt-6 text-sm text-muted">
           Want to see video edits, thumbnail comparisons, or recent design samples?{' '}
           <a
-            href="#contact"
+            href={sampleRequestHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-semibold text-forest-700 underline underline-offset-4 hover:text-forest-800"
           >
             Ask on WhatsApp

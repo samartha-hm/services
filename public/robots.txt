@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://samartha-hm.github.io/services/sitemap.xml
