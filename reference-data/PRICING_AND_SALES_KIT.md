@@ -1,4 +1,4 @@
-# Digital Studio — Pricing Breakdown & Sales Playbook
+# Sutra Digital — Pricing Breakdown & Sales Playbook
 
 > **Live Website:** `https://samartha-hm.github.io/services/`  
 > **WhatsApp & Direct Phone:** `+91 80733 39032`  

@@ -1,4 +1,4 @@
-# Project Brief: Digital Studio Showcase & Contact Website
+# Project Brief: Sutra Digital Showcase & Contact Website
 
 ## 1. Purpose
 Clean, calm **Light Editorial Services Showcase** for prospective clients (cafes, local businesses, creators, startups) to immediately understand our 4 services, see transparent profit-balanced INR pricing & packages, inspect live work (**Pradya Cafe House**), and reach out directly via WhatsApp, phone, or email.
@@ -9,12 +9,13 @@ Clean, calm **Light Editorial Services Showcase** for prospective clients (cafes
 ---
 
 ## 2. Contact & Brand Configuration (`src/data/siteConfig.js`)
-- **Working Brand Name:** `Digital Studio` (`DS` monogram — configurable in `src/data/siteConfig.js`)
+- **Brand Name:** `Sutra Digital` (`S` monogram with ochre dot — configurable in `src/data/siteConfig.js`)
+- **Tagline:** `Every digital thread, under one roof.`
 - **WhatsApp & Direct Phone:** `+91 80733 39032` (`918073339032`)
 - **Email:** `samarth.h.m.gadikal@gmail.com`
 - **Availability:** `Mon – Sat, 10:00 AM – 8:00 PM IST · Pan-India & Remote`
 - **Live Portfolio Proof #1:** **Pradya Cafe House** — [https://simply1git.github.io/pradya-cafe-house/](https://simply1git.github.io/pradya-cafe-house/) *(Yelahanka New Town, Bengaluru)*
-- **Visual Direction:** Clean Light Editorial (`#F8F7F3` warm alabaster paper, `#F1EFE9` stone bands, `#161614` ink, `#14532D` forest-green accent, `Plus Jakarta Sans` + tabular `JetBrains Mono`).
+- **Visual Direction:** Work-led Warm Editorial (`#F7F5EF` warm paper, `#EDE8DE` stone bands, `#161713` ink, `#15452C` forest green, `#E9BA66` ochre accent, `Bricolage Grotesque` display + `Plus Jakarta Sans` body + tabular `JetBrains Mono`, live Pradya case study, light quote estimator).
 - **Original Flyer Reference:** `reference-data/original-flyer.jpg`
 
 ---
@@ -34,7 +35,7 @@ Full details and WhatsApp outreach scripts: `reference-data/PRICING_AND_SALES_KI
 ---
 
 ## 4. Ongoing Customization Backlog
-- Update `studioName` / `shortMark` / `socialLinks` in `src/data/siteConfig.js` and `<title>` / meta tags in `index.html` once the permanent brand name is finalized.
+- ~~Finalize brand name, monogram, tagline and meta/OG assets~~ *(Done: Sutra Digital — “Every digital thread, under one roof.”)*
 - Add real Video Editing, Graphic Design, and Social Media sample entries in `src/data/portfolio.js`.
 - Add verified client quotes to `VERIFIED_REVIEWS` in `src/data/reviews.js` (zero fabricated reviews).
 - Connect a custom `.in` / `.com` domain on GitHub Pages once purchased.

@@ -6,12 +6,13 @@
 export const CORE_SERVICES = [
   {
     id: 'web',
-    number: '01',
     title: 'Web Development',
     startingPrice: 7999,
     priceSuffix: '',
+    quoteCategory: 'web',
+    quotePreset: 'web-order',
     summary:
-      'Responsive, fast business websites, WhatsApp ordering/inquiry pages, portfolios, and redesigns built so visitors actually reach out.',
+      'Fast, mobile-first business websites built to turn visitors into WhatsApp enquiries or orders — not just a digital brochure.',
     deliverables: [
       'Responsive business & cafe websites (1–5 custom pages)',
       'WhatsApp inquiry, searchable menu & booking request flows',
@@ -24,12 +25,13 @@ export const CORE_SERVICES = [
   },
   {
     id: 'social',
-    number: '02',
     title: 'Social Media Management',
     startingPrice: 7999,
     priceSuffix: '/mo',
+    quoteCategory: 'social',
+    quotePreset: 'social-growth',
     summary:
-      'Consistent organic posting and Mon–Sat account management for Instagram, Facebook, and LinkedIn using your brand photos & clips.',
+      'Consistent posting and Mon–Sat account management that keeps your brand visible — planned, designed, and published every month.',
     deliverables: [
       'Monthly content calendar & post planning',
       'Designed graphics, carousels & short reel edits (from your clips)',
@@ -42,12 +44,13 @@ export const CORE_SERVICES = [
   },
   {
     id: 'design',
-    number: '03',
     title: 'Graphic Design',
     startingPrice: 599,
     priceSuffix: '',
+    quoteCategory: 'design',
+    quotePreset: 'design-logo',
     summary:
-      'Clean visual assets for your brand — from custom logos and carousels to thumbnails, promo posters, and pitch decks.',
+      'Logos, carousels, posters, thumbnails, and pitch decks that make your brand look sharp everywhere it shows up.',
     deliverables: [
       'Custom logo + mini color & font kit (2 focused concepts, PNG + SVG)',
       'Multi-slide Instagram & LinkedIn carousels',
@@ -60,12 +63,13 @@ export const CORE_SERVICES = [
   },
   {
     id: 'video',
-    number: '04',
     title: 'Video Editing',
     startingPrice: 899,
     priceSuffix: '',
+    quoteCategory: 'video',
+    quotePreset: 'video-reel',
     summary:
-      'Turning your raw phone or camera footage into engaging Reels, YouTube videos, and ad creatives with tight pacing, audio polish, and captions.',
+      'Reels, YouTube edits, and ad cuts made from your footage — sharp pacing, clean audio, and captions people actually read.',
     deliverables: [
       'Short-form Instagram Reels & YouTube Shorts (up to 60s)',
       'Long-form YouTube editing (cuts, B-roll, motion callouts + free thumbnail)',

@@ -5,75 +5,142 @@ import { FULL_RATE_GROUPS } from '../data/services';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { buildWhatsAppUrl, formatINR } from '../utils/links';
 
+const PACKAGE_INCLUDES = [
+  'Clear scope & timeline before starting',
+  '2 structured revision rounds',
+  'Live preview before final handover',
+];
+
 export default function PricingSection() {
   const [showAllRates, setShowAllRates] = useState(false);
 
   return (
-    <section id="pricing" className="scroll-mt-20 border-b border-hairline bg-[#F1EFE9]">
-      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 sm:py-20">
-        <div className="max-w-2xl">
-          <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            Packages &amp; Pricing
-          </h2>
-          <p className="mt-2.5 text-base text-muted">
-            Save when bundling services together, or start with a single deliverable below. Click
-            any package to message directly on WhatsApp.
-          </p>
+    <section
+      id="pricing"
+      className="scroll-mt-20 border-b border-hairline bg-paper"
+    >
+      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 text-sm font-medium text-forest-700">
+              <span className="inline-flex h-2 w-2 rounded-full bg-forest-700" aria-hidden="true" />
+              Packages &amp; pricing · Transparent INR
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight text-ink sm:text-4xl">
+              Bundles that save more than they cost.
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+              Launch with a one-time package, or keep content, design and website care moving every
+              month. Every bundle is priced in INR with the standalone value shown up front.
+            </p>
+          </div>
+
+          <a
+            href="#quote"
+            className="btn-press inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-[#C9C2B5] bg-white px-4 text-sm font-semibold text-ink hover:bg-stoneband sm:self-auto"
+          >
+            <span>Not sure yet? Build a quote</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {BUNDLES.map((bundle) => {
             const href = buildWhatsAppUrl(
               SITE_CONFIG.whatsappNumberRaw,
               bundle.enquiryMessage
             );
+            const isFeatured = Boolean(bundle.featured);
 
             return (
               <article
                 key={bundle.id}
-                className={`flex min-w-0 flex-col justify-between rounded-xl bg-white p-6 sm:p-7 ${
-                  bundle.featured
-                    ? 'border-2 border-forest-700'
-                    : 'border border-hairline'
+                className={`flex min-w-0 flex-col justify-between rounded-2xl p-6 sm:p-7 ${
+                  isFeatured
+                    ? 'border-2 border-forest-700 bg-forest-900 text-paper shadow-frame'
+                    : 'border border-hairline bg-white text-ink'
                 }`}
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-lg font-bold tracking-tight text-ink">{bundle.name}</h3>
+                  <div className="flex items-start justify-between gap-3">
+                    <h3
+                      className={`font-display text-xl font-bold tracking-tight ${
+                        isFeatured ? 'text-paper' : 'text-ink'
+                      }`}
+                    >
+                      {bundle.name}
+                    </h3>
                     <span
-                      className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-semibold ${
-                        bundle.featured
-                          ? 'bg-forest-50 text-forest-700'
-                          : 'bg-stoneband text-muted'
+                      className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold ${
+                        isFeatured
+                          ? 'bg-ochre-300 text-forest-950'
+                          : 'bg-stoneband text-ink'
                       }`}
                     >
                       {bundle.tag}
                     </span>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <span className="font-mono text-3xl font-bold tabular-nums tracking-tight text-ink">
+                  <div className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span
+                      className={`font-mono text-[2.15rem] font-bold leading-none tabular-nums tracking-tight ${
+                        isFeatured ? 'text-paper' : 'text-ink'
+                      }`}
+                    >
                       {formatINR(bundle.price)}
                     </span>
                     {bundle.priceUnit && (
-                      <span className="text-sm font-medium text-muted">{bundle.priceUnit}</span>
+                      <span
+                        className={`text-sm font-medium ${
+                          isFeatured ? 'text-paper/70' : 'text-muted'
+                        }`}
+                      >
+                        {bundle.priceUnit}
+                      </span>
                     )}
                     {bundle.comparePrice && (
-                      <span className="font-mono text-xs tabular-nums text-muted">
+                      <span
+                        className={`font-mono text-xs tabular-nums ${
+                          isFeatured ? 'text-paper/70' : 'text-muted'
+                        }`}
+                      >
                         <span className="visually-hidden">Standalone value </span>
                         <s>{formatINR(bundle.comparePrice)}</s>
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs font-medium text-forest-700">{bundle.savingsNote}</p>
+                  <p
+                    className={`mt-2 text-xs font-semibold ${
+                      isFeatured ? 'text-ochre-200' : 'text-forest-700'
+                    }`}
+                  >
+                    {bundle.savingsNote}
+                  </p>
 
-                  <p className="mt-4 text-sm leading-relaxed text-muted">{bundle.idealFor}</p>
+                  <p
+                    className={`mt-4 text-sm leading-relaxed ${
+                      isFeatured ? 'text-paper/70' : 'text-muted'
+                    }`}
+                  >
+                    {bundle.idealFor}
+                  </p>
 
-                  <ul className="mt-5 space-y-2.5 border-t border-hairline pt-5">
+                  <ul
+                    className={`mt-5 space-y-3 border-t pt-5 ${
+                      isFeatured ? 'border-white/10' : 'border-hairline'
+                    }`}
+                  >
                     {bundle.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-sm text-ink">
+                      <li
+                        key={feature}
+                        className={`flex items-start gap-2.5 text-sm ${
+                          isFeatured ? 'text-paper/90' : 'text-ink'
+                        }`}
+                      >
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-forest-700"
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            isFeatured ? 'text-ochre-300' : 'text-forest-700'
+                          }`}
                           aria-hidden="true"
                         />
                         <span>{feature}</span>
@@ -86,10 +153,10 @@ export default function PricingSection() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`mt-7 inline-flex w-full min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-colors ${
-                    bundle.featured
-                      ? 'bg-forest-700 text-white hover:bg-forest-800'
-                      : 'border border-[#C9C4B8] bg-white text-ink hover:bg-stoneband'
+                  className={`btn-press mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold ${
+                    isFeatured
+                      ? 'bg-ochre-300 text-forest-950 hover:bg-ochre-200'
+                      : 'border border-[#C9C2B5] bg-white text-ink hover:bg-stoneband'
                   }`}
                 >
                   <span>Enquire on WhatsApp</span>
@@ -100,13 +167,24 @@ export default function PricingSection() {
           })}
         </div>
 
-        <div className="mt-10 rounded-xl border border-hairline bg-white p-5 sm:p-6">
+        <ul className="mt-8 flex flex-col gap-2.5 rounded-2xl border border-hairline bg-white px-5 py-4 text-sm text-ink sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+          {PACKAGE_INCLUDES.map((item) => (
+            <li key={item} className="flex items-center gap-2">
+              <Check className="h-4 w-4 shrink-0 text-forest-700" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 rounded-2xl border border-hairline bg-white p-5 sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h3 className="text-base font-bold text-ink">Prefer an individual service instead?</h3>
-              <p className="mt-0.5 text-sm text-muted">
+            <div className="max-w-2xl">
+              <h3 className="font-display text-xl font-bold tracking-tight text-ink">
+                Prefer an individual service?
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted">
                 See exact starting rates for standalone websites, monthly social retainers, logos,
-                reels, and YouTube edits.
+                reels and YouTube edits.
               </p>
             </div>
             <button
@@ -114,9 +192,9 @@ export default function PricingSection() {
               onClick={() => setShowAllRates((prev) => !prev)}
               aria-expanded={showAllRates}
               aria-controls="individual-rate-sheet"
-              className="inline-flex w-full sm:w-auto shrink-0 min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#C9C4B8] bg-white px-4 text-sm font-semibold text-ink transition-colors hover:bg-stoneband"
+              className="btn-press inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-[#C9C2B5] bg-white px-4 text-sm font-semibold text-ink transition-colors hover:bg-stoneband sm:w-auto"
             >
-              <span>{showAllRates ? 'Hide Rate Sheet' : 'View Individual Rates'}</span>
+              <span>{showAllRates ? 'Hide rate sheet' : 'View individual rates'}</span>
               {showAllRates ? (
                 <ChevronUp className="h-4 w-4" aria-hidden="true" />
               ) : (

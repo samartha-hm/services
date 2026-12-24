@@ -47,7 +47,7 @@ export const BUNDLES = [
     tag: 'Launch + Growth',
     comparePrice: 45595,
     price: 31999,
-    priceUnit: ' mo 1',
+    priceUnit: 'Month 1',
     savingsNote: 'Save ₹13,596 in Month 1 · ₹21,999/mo renewal optional',
     idealFor: 'Full WhatsApp ordering/booking site plus multi-channel growth & ad hooks.',
     features: [

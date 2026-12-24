@@ -1,10 +1,13 @@
 /**
  * Central Studio Configuration
- * Edit `studioName`, `shortMark`, or add social URLs in one place.
+ * Edit the brand name, contact details, or social URLs in one place.
  */
 export const SITE_CONFIG = {
-  studioName: 'Digital Studio',
-  shortMark: 'DS',
+  studioName: 'Sutra Digital',
+  brandPrimary: 'Sutra',
+  brandSecondary: 'Digital',
+  shortMark: 'S',
+  tagline: 'Every digital thread, under one roof.',
 
   // Primary WhatsApp & direct phone number
   whatsappNumberRaw: '918073339032',

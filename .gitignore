@@ -10,6 +10,9 @@ build/
 out/
 .cache/
 
+# Locally installed agent skills (large bundled assets; keep in workspace, not in site deploys)
+.agents/skills/
+
 # Environment and secrets
 .env
 .env.local

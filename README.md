@@ -1,19 +1,23 @@
-# Digital Studio — Services Showcase & Contact Website
+# Sutra Digital — Services Showcase & Quote Website
 
-Clean, responsive React + Vite + Tailwind CSS agency showcase highlighting Web Development, Social Media Management, Graphic Design, and Video Editing, paired with profit-balanced INR pricing, the live **Pradya Cafe House** website, and direct WhatsApp, phone (`+91 80733 39032`), and email contact.
+**Every digital thread, under one roof.** A responsive React + Vite + Tailwind CSS studio website showcasing Web Development, Social Media Management, Graphic Design, and Video Editing — with transparent INR pricing, a light quote estimator, the live **Pradya Cafe House** case study, and direct WhatsApp (`+91 80733 39032`), phone, and email contact.
 
 ## Quick Customization Guide
 
 All brand copy, contact details, prices, and portfolio entries live under `src/data/`:
 
 1. **Studio Name, Contacts & Socials (`src/data/siteConfig.js`)**
-   - Update `studioName`, `shortMark`, `whatsappDisplay` / `whatsappNumberRaw`, `email`, and optional `socialLinks`.
+   - Update `studioName`, `brandPrimary`, `brandSecondary`, `shortMark`, `tagline`, `whatsappDisplay` / `whatsappNumberRaw`, `email`, and optional `socialLinks`.
 2. **Core Services & Full Rate List (`src/data/services.js`)**
    - Edit `CORE_SERVICES` (the 4 overview cards) and `FULL_RATE_GROUPS` (the expandable individual rate list).
 3. **Bundles (`src/data/bundles.js`)**
    - Update `BUNDLES` (`Business Kickstart`, `Monthly Growth Partner`, `Full Brand Scale`).
-4. **Work & Client Reviews (`src/data/portfolio.js`, `src/data/reviews.js`)**
-   - Append new real projects to `PORTFOLIO_ITEMS` and real client quotes to `VERIFIED_REVIEWS`.
+4. **Quote Estimator Options (`src/data/quoteOptions.js`)**
+   - Edit `QUOTE_GROUPS` and `QUOTE_ADDONS`; keep prices aligned with `services.js` and `bundles.js`.
+5. **Work & Client Reviews (`src/data/portfolio.js`, `src/data/reviews.js`)**
+   - Append new real projects to `PORTFOLIO_ITEMS` and real client quotes to `VERIFIED_REVIEWS`. Never invent clients, metrics, logos, or reviews.
+
+Brand assets live in `public/`: `favicon.svg`, `apple-touch-icon.png`, `og-image.png` (1200×630), `llms.txt`, `robots.txt`, and `sitemap.xml`.
 
 ## Local Development & Verification
 
@@ -24,6 +28,8 @@ npm run build
 npm run preview
 ```
 
+Preview runs at `http://localhost:5173`. Verify both Desktop (`1440x900`) and Mobile (`375x812`) layouts before deploying.
+
 ## GitHub Pages Deployment
 
-The repository includes `public/.nojekyll`, `vite.config.js` (`base: './'`), and `.github/workflows/deploy.yml`. Ensure **Settings → Pages → Source** is set to **GitHub Actions** on `https://github.com/samartha-hm/services` so pushes to `main` deploy automatically.
+The repository includes `public/.nojekyll`, `vite.config.js` (`base: './'`), and `.github/workflows/deploy.yml`. Ensure **Settings → Pages → Source** is set to **GitHub Actions** on `https://github.com/samartha-hm/services` so pushes to `main` deploy automatically to `https://samartha-hm.github.io/services/`.

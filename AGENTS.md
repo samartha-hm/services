@@ -1,6 +1,6 @@
-# Project Guidelines: Digital Services Studio Showcase
+# Project Guidelines: Sutra Digital Services Studio Showcase
 
-This workspace hosts the **Agency Showcase, Pricing & Client Order Website** covering four core services:
+This workspace hosts the **Sutra Digital Showcase, Quote & Client Order Website** covering four core services:
 1. **Web Development**
 2. **Social Media Management**
 3. **Graphic Design**

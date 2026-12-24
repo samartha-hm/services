@@ -1,12 +1,12 @@
-# Digital Studio
+# Sutra Digital
 
-> Web Development, Social Media Management, Graphic Design, and Video Editing with clear INR pricing and direct WhatsApp contact.
+> Every digital thread, under one roof. Web Development, Social Media Management, Graphic Design, and Video Editing with clear INR pricing and direct WhatsApp contact.
 
-Full-service remote digital studio serving businesses and creators across India and remotely worldwide (Mon–Sat, 10:00 AM–8:00 PM IST).
+Sutra Digital is a full-service remote digital studio serving businesses and creators across India and remotely worldwide (Mon–Sat, 10:00 AM–8:00 PM IST).
 
 ## Contact
 
-- [Website](https://samartha-hm.github.io/services/): Services, bundles, individual starting rates, and live work
+- [Website](https://samartha-hm.github.io/services/): Services, bundles, quick quote estimator, individual starting rates, and live work
 - WhatsApp & Phone: +91 80733 39032
 - Email: samarth.h.m.gadikal@gmail.com
 
