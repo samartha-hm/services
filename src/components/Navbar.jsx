@@ -31,9 +31,11 @@ export default function Navbar() {
           <BrandMark className="h-9 w-9" />
           <span className="font-display text-[1.35rem] font-bold leading-none tracking-tight">
             {SITE_CONFIG.brandPrimary}
-            <span className="ml-1.5 text-sm font-semibold tracking-normal text-muted">
-              {SITE_CONFIG.brandSecondary}
-            </span>
+            {SITE_CONFIG.brandSecondary && (
+              <span className="ml-1.5 text-sm font-semibold tracking-normal text-muted">
+                {SITE_CONFIG.brandSecondary}
+              </span>
+            )}
           </span>
         </a>
 

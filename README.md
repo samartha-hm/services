@@ -1,6 +1,8 @@
-# Sutra Digital — Services Showcase & Quote Website
+# Sarga — Services Showcase & Quote Website
 
-**Every digital thread, under one roof.** A responsive React + Vite + Tailwind CSS studio website showcasing Web Development, Social Media Management, Graphic Design, and Video Editing — with transparent INR pricing, a light quote estimator, the live **Pradya Cafe House** case study, and direct WhatsApp (`+91 80733 39032`), phone, and email contact.
+**Every digital chapter, under one roof.** A responsive React + Vite + Tailwind CSS studio website showcasing Web Development, Social Media Management, Graphic Design, and Video Editing — with transparent INR pricing, a light quote estimator, the live **Pradya Cafe House** case study, and direct WhatsApp (`+91 80733 39032`), phone, and email contact.
+
+> **Brand meaning:** *Sarga* (सर्ग / ಸರ್ಗ) means **creation**, and also a **chapter or canto** of a poem, and **nature** — see `reference-data/BRAND_NOTES.md` for the full brand data and source notes.
 
 ## Quick Customization Guide
 

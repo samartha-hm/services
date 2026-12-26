@@ -3,11 +3,11 @@
  * Edit the brand name, contact details, or social URLs in one place.
  */
 export const SITE_CONFIG = {
-  studioName: 'Sutra Digital',
-  brandPrimary: 'Sutra',
-  brandSecondary: 'Digital',
+  studioName: 'Sarga',
+  brandPrimary: 'Sarga',
+  brandSecondary: '',
   shortMark: 'S',
-  tagline: 'Every digital thread, under one roof.',
+  tagline: 'Every digital chapter, under one roof.',
 
   // Primary WhatsApp & direct phone number
   whatsappNumberRaw: '918073339032',

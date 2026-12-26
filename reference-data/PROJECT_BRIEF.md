@@ -1,4 +1,4 @@
-# Project Brief: Sutra Digital Showcase & Contact Website
+# Project Brief: Sarga Showcase & Contact Website
 
 ## 1. Purpose
 Clean, calm **Light Editorial Services Showcase** for prospective clients (cafes, local businesses, creators, startups) to immediately understand our 4 services, see transparent profit-balanced INR pricing & packages, inspect live work (**Pradya Cafe House**), and reach out directly via WhatsApp, phone, or email.
@@ -9,8 +9,8 @@ Clean, calm **Light Editorial Services Showcase** for prospective clients (cafes
 ---
 
 ## 2. Contact & Brand Configuration (`src/data/siteConfig.js`)
-- **Brand Name:** `Sutra Digital` (`S` monogram with ochre dot — configurable in `src/data/siteConfig.js`)
-- **Tagline:** `Every digital thread, under one roof.`
+- **Brand Name:** `Sarga` (`S` monogram with ochre dot — configurable in `src/data/siteConfig.js`; full name origin and meaning: `reference-data/BRAND_NOTES.md`)
+- **Tagline:** `Every digital chapter, under one roof.`
 - **WhatsApp & Direct Phone:** `+91 80733 39032` (`918073339032`)
 - **Email:** `samarth.h.m.gadikal@gmail.com`
 - **Availability:** `Mon – Sat, 10:00 AM – 8:00 PM IST · Pan-India & Remote`
@@ -35,7 +35,7 @@ Full details and WhatsApp outreach scripts: `reference-data/PRICING_AND_SALES_KI
 ---
 
 ## 4. Ongoing Customization Backlog
-- ~~Finalize brand name, monogram, tagline and meta/OG assets~~ *(Done: Sutra Digital — “Every digital thread, under one roof.”)*
+- ~~Finalize brand name, monogram, tagline and meta/OG assets~~ *(Done: Sarga — “Every digital chapter, under one roof.”)*
 - Add real Video Editing, Graphic Design, and Social Media sample entries in `src/data/portfolio.js`.
 - Add verified client quotes to `VERIFIED_REVIEWS` in `src/data/reviews.js` (zero fabricated reviews).
 - Connect a custom `.in` / `.com` domain on GitHub Pages once purchased.
