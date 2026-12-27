@@ -4,7 +4,8 @@
 > **WhatsApp & Direct Phone:** `+91 80733 39032`  
 > **Email:** `samarth.h.m.gadikal@gmail.com`  
 > **Working Hours:** `Mon – Sat, 10:00 AM – 8:00 PM IST · Pan-India & Remote`  
-> **4 Core Pillars:** Web Development · Social Media Management · Graphic Design · Video Editing  
+> **4 Core Pillars:** Web Development · Social Media Management · Graphic Design · Video Editing
+> **Plus:** Occasions & Events — digital wedding cards, video invitations, caricature invites, save-the-date videos, wedding/event websites, celebration & business invites (custom quoted)  
 
 ---
 
@@ -61,6 +62,23 @@
 
 ---
 
+### Pillar 5: Occasions & Events (Custom Quoted — Starting Points)
+
+| Deliverable | Starting Price (`₹`) | What’s Included |
+| :--- | :---: | :--- |
+| **Digital Wedding Card / E-Invite** *(Most requested)* | **₹999** | WhatsApp-ready static or animated card · English/Hindi/Kannada wording · functions list, venue map & RSVP details. |
+| **Video Invitation** *(Trending)* | **₹2,499** | 15–30s animated invite · motion text, photo scenes & music · optional voiceover & captions · 9:16 + 16:9 exports. |
+| **Caricature / Illustrated Invite** | **₹1,999** | Custom couple, family or celebration illustration · matching card, story & video formats. |
+| **Save-the-Date / Countdown Video** | **₹1,499** | 10–20s teaser clip · your photos, music & date · story and post sizes included. |
+| **Wedding / Event Website** | **₹7,999** | Mobile-first one-page site · schedule, venue maps, calendar buttons, gallery & WhatsApp RSVP. |
+| **Pre-Wedding / Function Reel** | **₹899** | 30–60s edit from your clips · captions, music, transitions & colour polish. |
+| **Celebration Invite** (birthday / anniversary / baby shower / engagement / housewarming) | **₹799** | Custom theme, wording & palette · static or animated · matching reminder / thank-you posts. |
+| **Business / Launch Event Invite** | **₹1,499** | Event invite, schedule & speaker cards · registration or WhatsApp RSVP link · matching social posts. |
+
+*Also quoted on request: multi-language invite versions, photo slideshows & memory videos, wedding highlight & thank-you films, QR menus, digital visiting cards, event posters & standees, WhatsApp stickers & GIFs, link-in-bio pages, podcast & course promo clips. Exact price confirmed on WhatsApp after date, language and reference are shared.*
+
+---
+
 ## 2. Combined Bundles (Standalone Anchors Reconciled)
 
 | Bundle | Investment | Standalone Value & Savings | What’s Included |
@@ -113,10 +131,23 @@
 
 ### C. Sending Your Showcase After a Call or Inquiry
 > Hi [Name], great speaking with you!  
-> Here is our services page with clear INR pricing across **Web Development, Social Media, Graphic Design, and Video Editing**:  
+> Here is our services page with clear INR pricing across **Web Development, Social Media, Graphic Design, Video Editing, and wedding/event invites**:  
 > https://samartha-hm.github.io/services/
 >
 > Feel free to message which package or standalone service fits [Business Name] best, and I’ll confirm scope and timeline right away.
 >
 > Direct line / WhatsApp: +91 80733 39032  
 > Email: samarth.h.m.gadikal@gmail.com
+
+### D. Wedding / Event Invitation Pitch (Cards, Video Invites & Event Sites)
+> Hi [Name]! Congratulations on the big day! 🎉  
+> If you’re planning digital invites, we design and animate everything in-house:
+> - WhatsApp wedding cards / e-invites from ₹999
+> - Animated video invitations (15–30s) from ₹2,499
+> - Caricature / illustrated invites from ₹1,999
+> - Save-the-date & countdown videos from ₹1,499
+> - A wedding website with schedule, maps & WhatsApp RSVP from ₹7,999
+>
+> We also edit pre-wedding and function reels, and make matching posters, stickers and highlight films. Birthdays, engagements, baby showers and business launches are welcome too.  
+> Full pricing: https://samartha-hm.github.io/services/  
+> Share your date, language and a reference you like, and I’ll confirm the exact quote!

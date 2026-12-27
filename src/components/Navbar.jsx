@@ -6,6 +6,7 @@ import BrandMark from './BrandMark';
 const NAV_LINKS = [
   { href: '#work', label: 'Work' },
   { href: '#services', label: 'Services' },
+  { href: '#occasions', label: 'Occasions' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#contact', label: 'Contact' },
 ];

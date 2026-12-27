@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import WorkSection from './components/WorkSection';
 import ServicesSection from './components/ServicesSection';
+import OccasionsSection from './components/OccasionsSection';
 import QuoteEstimator from './components/QuoteEstimator';
 import PricingSection from './components/PricingSection';
 import ContactSection from './components/ContactSection';
@@ -22,6 +23,7 @@ export default function App() {
         <HeroSection />
         <WorkSection onAddToQuote={handleAddToQuote} />
         <ServicesSection onAddToQuote={handleAddToQuote} />
+        <OccasionsSection />
         <QuoteEstimator preset={quotePreset} />
         <PricingSection />
         <ContactSection />

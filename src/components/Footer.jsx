@@ -6,6 +6,7 @@ import BrandMark from './BrandMark';
 const FOOTER_LINKS = [
   { href: '#work', label: 'Work' },
   { href: '#services', label: 'Services' },
+  { href: '#occasions', label: 'Occasions' },
   { href: '#quote', label: 'Build a quote' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#contact', label: 'Contact' },
@@ -81,7 +82,9 @@ export default function Footer() {
           <span>
             &copy; {new Date().getFullYear()} {SITE_CONFIG.studioName}. All rights reserved.
           </span>
-          <span>Pan-India &amp; remote · Websites · Social · Design · Video</span>
+          <span>
+            Pan-India &amp; remote · Websites · Social · Design · Video · Invites
+          </span>
         </div>
       </div>
     </footer>
