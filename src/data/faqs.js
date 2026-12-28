@@ -32,6 +32,6 @@ export const FAQS = [
   {
     question: 'Can I see samples before booking?',
     answer:
-      "Yes. You can open one real, live website on this page (Pradya Cafe House), and we share relevant samples for your industry on WhatsApp. The three sample pieces on this page are clearly labelled in-house concepts — we don't publish invented client logos or fake reviews.",
+      "Yes. You can open one real, live website on this page (Pradya Cafe House), and we share relevant samples for your industry on WhatsApp. The six sample pieces on this page are clearly labelled in-house concepts - we don't publish invented client logos or fake reviews.",
   },
 ];
