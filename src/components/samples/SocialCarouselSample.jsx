@@ -1,8 +1,10 @@
 import { Bookmark, Heart, MessageCircle, Send } from 'lucide-react';
+import carouselPhoto from '../../assets/samples/carousel.webp';
 
 /**
  * Sample concept: 5-slide Instagram carousel template.
  * Fictional brand "@bloomandbatter". Decorative only.
+ * Stock photo: Unsplash (free license) — self-hosted in src/assets/samples/carousel.webp.
  */
 export default function SocialCarouselSample() {
   return (
@@ -46,63 +48,65 @@ export default function SocialCarouselSample() {
         </span>
       </div>
 
-      {/* Front slide */}
-      <div className="absolute left-1/2 top-[52%] z-20 flex h-[62cqw] w-[62cqw] -translate-x-1/2 -translate-y-1/2 -rotate-1 flex-col rounded-[3.2cqw] bg-[#FBF7EE] p-[4.6cqw] text-[#161713] shadow-[0_18px_38px_-12px_rgba(7,27,17,0.55)] ring-1 ring-[#DED3BD]">
-        <div className="flex items-center justify-between gap-[2cqw]">
-          <div className="flex min-w-0 items-center gap-[1.8cqw]">
-            <span className="flex h-[5.6cqw] w-[5.6cqw] shrink-0 items-center justify-center rounded-full bg-[#15452C] font-display text-[2.9cqw] font-bold text-[#F7F5EF]">
-              B
-            </span>
-            <span className="truncate text-[2.65cqw] font-semibold tracking-[-0.01em] text-[#161713]">
-              bloomandbatter
+      {/* Front slide — photo cover */}
+      <div className="absolute left-1/2 top-[52%] z-20 flex h-[64cqw] w-[62cqw] -translate-x-1/2 -translate-y-1/2 -rotate-1 flex-col overflow-hidden rounded-[3.2cqw] bg-[#FBF7EE] text-[#161713] shadow-[0_18px_38px_-12px_rgba(7,27,17,0.55)] ring-1 ring-[#DED3BD]">
+        <div className="relative h-[55%] shrink-0 overflow-hidden bg-[#0F3422]">
+          <img
+            src={carouselPhoto}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,27,17,0.72)_0%,rgba(7,27,17,0.1)_46%,rgba(7,27,17,0.5)_100%)]" />
+
+          <div className="absolute inset-x-[3.4cqw] top-[3.2cqw] flex items-center justify-between gap-[2cqw]">
+            <div className="flex min-w-0 items-center gap-[1.8cqw]">
+              <span className="flex h-[5.6cqw] w-[5.6cqw] shrink-0 items-center justify-center rounded-full bg-[#E9BA66] font-display text-[2.9cqw] font-bold text-[#0B2819]">
+                B
+              </span>
+              <span className="truncate text-[2.65cqw] font-semibold tracking-[-0.01em] text-[#FBF7EE]">
+                bloomandbatter
+              </span>
+            </div>
+            <span className="rounded-full border border-white/25 bg-[#0B2819]/70 px-[2.2cqw] py-[0.8cqw] font-mono text-[2.05cqw] font-semibold text-[#F7F5EF]">
+              1 / 5
             </span>
           </div>
-          <span className="rounded-full border border-[#D9CDB6] bg-white px-[2.2cqw] py-[0.8cqw] font-mono text-[2.05cqw] font-semibold text-[#55524A]">
-            1 / 5
+
+          <span className="absolute bottom-[2.6cqw] left-[3.4cqw] inline-flex items-center rounded-full bg-[#E9BA66] px-[2.2cqw] py-[0.9cqw] font-mono text-[1.9cqw] font-bold uppercase tracking-[0.12em] text-[#0B2819]">
+            New drop
+          </span>
+          <span className="absolute bottom-[2.6cqw] right-[3.4cqw] inline-flex items-center rounded-full bg-[#FBF7EE] px-[2.2cqw] py-[0.9cqw] font-mono text-[1.9cqw] font-bold text-[#15452C]">
+            ₹180
           </span>
         </div>
 
-        <div className="mt-[4.4cqw]">
-          <span className="font-mono text-[2.1cqw] font-bold uppercase tracking-[0.18em] text-[#7C4F17]">
-            For local cafés
+        <div className="flex flex-1 flex-col px-[3.8cqw] pb-[3.2cqw] pt-[3.2cqw]">
+          <span className="font-mono text-[1.95cqw] font-bold uppercase tracking-[0.18em] text-[#7C4F17]">
+            Fresh from the oven
           </span>
-          <p className="mt-[1.4cqw] font-display text-[5.9cqw] font-bold leading-[0.98] tracking-[-0.03em] text-[#0F3422]">
-            3 fixes your café site{' '}
+          <p className="mt-[1.2cqw] font-display text-[5.3cqw] font-bold leading-[0.98] tracking-[-0.03em] text-[#0F3422]">
+            Pistachio croissants are{' '}
             <span className="relative inline-block">
-              needs
-              <span className="absolute -bottom-[0.5cqw] left-0 h-[1.1cqw] w-full -rotate-1 bg-[#E9BA66]" />
+              back
+              <span className="absolute -bottom-[0.4cqw] left-0 h-[1cqw] w-full -rotate-1 bg-[#E9BA66]" />
             </span>
+            .
           </p>
-        </div>
 
-        <ul className="mt-[3.6cqw] space-y-[2cqw]">
-          {[
-            ['01', 'Orders straight to WhatsApp'],
-            ['02', 'A menu that filters itself'],
-            ['03', 'Live open / closed timings'],
-          ].map(([number, text]) => (
-            <li key={number} className="flex items-center gap-[2cqw]">
-              <span className="flex h-[4.4cqw] w-[4.4cqw] shrink-0 items-center justify-center rounded-full border border-[#C9BFA9] bg-white font-mono text-[2.05cqw] font-bold text-[#15452C]">
-                {number}
-              </span>
-              <span className="text-[3.05cqw] font-medium leading-tight text-[#161713]">
-                {text}
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-auto flex items-center justify-between gap-[2cqw] border-t border-[#E6DDCD] pt-[3cqw]">
-          <div className="flex items-center gap-[1.2cqw]">
-            <span className="h-[1.6cqw] w-[5cqw] rounded-full bg-[#15452C]" />
-            <span className="h-[1.6cqw] w-[1.6cqw] rounded-full bg-[#D8CDB9]" />
-            <span className="h-[1.6cqw] w-[1.6cqw] rounded-full bg-[#D8CDB9]" />
-            <span className="h-[1.6cqw] w-[1.6cqw] rounded-full bg-[#D8CDB9]" />
-            <span className="h-[1.6cqw] w-[1.6cqw] rounded-full bg-[#D8CDB9]" />
+          <div className="mt-auto flex items-center justify-between gap-[2cqw] border-t border-[#E6DDCD] pt-[2.4cqw]">
+            <div className="flex items-center gap-[1.2cqw]">
+              <span className="h-[1.6cqw] w-[5cqw] rounded-full bg-[#15452C]" />
+              <span className="h-[1.6cqw] w-[1.6cqw] rounded-full bg-[#D8CDB9]" />
+              <span className="h-[1.6cqw] w-[1.6cqw] rounded-full bg-[#D8CDB9]" />
+              <span className="h-[1.6cqw] w-[1.6cqw] rounded-full bg-[#D8CDB9]" />
+              <span className="h-[1.6cqw] w-[1.6cqw] rounded-full bg-[#D8CDB9]" />
+            </div>
+            <span className="font-mono text-[1.85cqw] font-bold uppercase tracking-[0.1em] text-[#15452C]">
+              Order on WhatsApp →
+            </span>
           </div>
-          <span className="font-mono text-[2.05cqw] font-bold uppercase tracking-[0.14em] text-[#7C4F17]">
-            Save for later
-          </span>
         </div>
       </div>
 

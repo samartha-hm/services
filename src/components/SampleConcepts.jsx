@@ -13,8 +13,8 @@ const CONCEPTS = [
   {
     id: 'wedding-invite',
     label: 'E-invite',
-    title: 'Aanya & Vihaan wedding invite',
-    blurb: 'A luxury arch invite with dates, venue and an RSVP prompt.',
+    title: 'Tinku & Rinku wedding invite',
+    blurb: 'A photo-led luxury arch invite with dates, venue and an RSVP prompt.',
     Art: WeddingInviteSample,
   },
   {

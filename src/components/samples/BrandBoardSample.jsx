@@ -1,7 +1,10 @@
 /**
  * Sample concept: café brand identity board — poster, card & palette.
  * Fictional brand "Kettle & Co.". Decorative only.
+ * Stock photo: Unsplash (free license) — self-hosted in src/assets/samples/brand.webp.
  */
+import brandPhoto from '../../assets/samples/brand.webp';
+
 export default function BrandBoardSample() {
   return (
     <div className="absolute inset-0 bg-[#E8C98E]">
@@ -21,19 +24,23 @@ export default function BrandBoardSample() {
           <span className="text-[#BDD5C1]">Est. 2026</span>
         </div>
 
-        {/* Sun / steam mark */}
-        <svg viewBox="0 0 64 64" fill="none" className="mt-[5cqw] h-[13cqw] w-[13cqw] text-[#E9BA66]">
-          <circle cx="32" cy="36" r="12" stroke="currentColor" strokeWidth="3" />
-          <path
-            d="M32 10v7M14 17l5 5M50 17l-5 5M7 36h6M51 36h6"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
+        {/* Brand photo */}
+        <div className="relative mt-[3.2cqw] h-[23cqw] overflow-hidden rounded-[1.2cqw]">
+          <img
+            src={brandPhoto}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
           />
-          <path d="M22 56h20" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        </svg>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,40,25,0.05)_40%,rgba(11,40,25,0.55)_100%)]" />
+          <span className="absolute bottom-[1.6cqw] left-[2cqw] inline-flex items-center gap-[1cqw] rounded-full bg-[#E9BA66] px-[2cqw] py-[0.7cqw] font-mono text-[1.65cqw] font-bold uppercase tracking-[0.14em] text-[#0B2819]">
+            <span className="h-[1.2cqw] w-[1.2cqw] rounded-full bg-[#0B2819]" />
+            Fresh roast
+          </span>
+        </div>
 
-        <p className="mt-auto font-display text-[9.2cqw] font-bold leading-[0.9] tracking-[-0.04em]">
+        <p className="mt-[3.4cqw] font-display text-[9.2cqw] font-bold leading-[0.9] tracking-[-0.04em]">
           Good
           <br />
           mornings,
@@ -41,11 +48,11 @@ export default function BrandBoardSample() {
           <span className="text-[#E9BA66]">slow.</span>
         </p>
 
-        <p className="mt-[3.2cqw] text-[2.45cqw] font-medium leading-[1.45] text-[#DBE9DD]">
+        <p className="mt-[2.6cqw] text-[2.45cqw] font-medium leading-[1.45] text-[#DBE9DD]">
           Small-batch bakes &amp; filter coffee, made before sunrise in Bengaluru.
         </p>
 
-        <div className="mt-[3.4cqw] flex items-center gap-[1.2cqw]">
+        <div className="mt-auto flex items-center gap-[1.2cqw] pt-[3cqw]">
           <span className="h-[1.1cqw] flex-1 rounded-full bg-[#E9BA66]" />
           <span className="h-[1.1cqw] w-[6cqw] rounded-full bg-[#DBE9DD]" />
           <span className="h-[1.1cqw] w-[2.6cqw] rounded-full bg-[#5E9A7B]" />

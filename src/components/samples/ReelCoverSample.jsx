@@ -1,8 +1,11 @@
+import reelPhoto from '../../assets/samples/reel.webp';
+
 const WAVE = [40, 70, 55, 90, 60, 100, 75, 50, 85, 45, 65, 80];
 
 /**
  * Sample concept: 9:16 reel cover + edit timeline.
  * Fictional event "Night Market". Decorative only.
+ * Stock photo: Unsplash (free license) — self-hosted in src/assets/samples/reel.webp.
  */
 export default function ReelCoverSample() {
   return (
@@ -18,14 +21,15 @@ export default function ReelCoverSample() {
 
       {/* Phone / reel frame */}
       <div className="absolute left-1/2 top-1/2 h-[102cqw] w-[54cqw] -translate-x-1/2 -translate-y-1/2 -rotate-[2.2deg] overflow-hidden rounded-[5.8cqw] border-[1.2cqw] border-[#1C2B22] bg-[#0F2A1C] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]">
-        <div className="absolute inset-0 bg-[linear-gradient(165deg,#21553A_0%,#0F2A1C_46%,#080E0A_100%)]" />
-
-        {/* Retro sun */}
-        <span className="absolute right-[3.5cqw] top-[17cqw] h-[18cqw] w-[18cqw] overflow-hidden rounded-full bg-[#F4C165]">
-          <span className="absolute left-0 right-0 top-[9.4cqw] h-[1.5cqw] bg-[#17402B]" />
-          <span className="absolute left-0 right-0 top-[12.4cqw] h-[1.9cqw] bg-[#123522]" />
-          <span className="absolute left-0 right-0 top-[15.8cqw] h-[2.3cqw] bg-[#0E2A1B]" />
-        </span>
+        {/* Food photo cover */}
+        <img
+          src={reelPhoto}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,10,8,0.9)_0%,rgba(6,10,8,0.3)_22%,rgba(6,10,8,0.2)_40%,rgba(6,10,8,0.82)_66%,rgba(6,10,8,0.97)_100%)]" />
 
         {/* String lights */}
         <svg
@@ -65,12 +69,12 @@ export default function ReelCoverSample() {
           <span className="inline-flex items-center rounded-full bg-[#E9BA66] px-[2.3cqw] py-[1cqw] font-mono text-[1.95cqw] font-bold uppercase tracking-[0.12em] text-[#0B2819]">
             Every Friday · 7 PM
           </span>
-          <p className="mt-[2.4cqw] font-display text-[12.4cqw] font-bold leading-[0.82] tracking-[-0.045em] text-[#F7F5EF]">
+          <p className="mt-[2.4cqw] font-display text-[12.4cqw] font-bold leading-[0.82] tracking-[-0.045em] text-[#F7F5EF] drop-shadow-[0_2cqw_6cqw_rgba(0,0,0,0.65)]">
             Night
             <br />
             <span className="text-[#E9BA66]">Market</span>
           </p>
-          <p className="mt-[2.2cqw] text-[2.55cqw] font-medium leading-snug text-[#D6E2D9]">
+          <p className="mt-[2.2cqw] text-[2.55cqw] font-medium leading-snug text-[#E4EDE6] drop-shadow-[0_1cqw_4cqw_rgba(0,0,0,0.7)]">
             Indiranagar · street food · live sets
           </p>
         </div>
@@ -81,7 +85,7 @@ export default function ReelCoverSample() {
             CC
           </span>
           <span className="text-[2.45cqw] font-medium text-[#F7F5EF]">
-            the best momos in town →
+            the best skewers in town →
           </span>
         </div>
 

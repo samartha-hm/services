@@ -1,4 +1,5 @@
 import { Lock } from 'lucide-react';
+import eventPhoto from '../../assets/samples/event.webp';
 
 const DAYS = [
   { day: 'Fri 21', title: 'Opening sets' },
@@ -11,6 +12,7 @@ const BARS = [0.5, 0.95, 0.5, 1.15, 0.5, 0.8, 0.5];
 /**
  * Sample concept: festival event website + RSVP + 3-day pass.
  * Fictional event "Sundown Weekender". Decorative only.
+ * Stock photo: Unsplash (free license) — self-hosted in src/assets/samples/event.webp.
  */
 export default function EventSiteSample() {
   return (
@@ -52,38 +54,43 @@ export default function EventSiteSample() {
 
         {/* Hero */}
         <div className="relative overflow-hidden bg-[#1B2438] px-[4cqw] pb-[4.4cqw] pt-[3.2cqw] text-[#F7F5EF]">
-          <div className="flex items-center justify-between font-mono text-[1.75cqw] font-semibold uppercase tracking-[0.14em]">
-            <span className="flex items-center gap-[1cqw]">
-              <span className="h-[1.5cqw] w-[1.5cqw] rounded-full bg-[#FF8A5B]" />
-              Sundown
-            </span>
-            <span className="text-[#CFE0D3]">Line-up · Stay</span>
-          </div>
+          <img
+            src={eventPhoto}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-[center_62%]"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,24,40,0.96)_0%,rgba(18,24,40,0.86)_44%,rgba(18,24,40,0.38)_100%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-[40%] bg-[linear-gradient(180deg,rgba(18,24,40,0)_0%,rgba(18,24,40,0.72)_100%)]" />
 
-          <div className="relative mt-[4.2cqw]">
-            {/* Retro sun */}
-            <span className="absolute right-[1cqw] top-[1cqw] h-[22cqw] w-[22cqw] overflow-hidden rounded-full bg-[#FF8A5B]">
-              <span className="absolute left-0 right-0 top-[11.6cqw] h-[1.6cqw] bg-[#1B2438]" />
-              <span className="absolute left-0 right-0 top-[15.2cqw] h-[2cqw] bg-[#1B2438]" />
-              <span className="absolute left-0 right-0 top-[19.2cqw] h-[2.6cqw] bg-[#1B2438]" />
-            </span>
+          <div className="relative">
+            <div className="flex items-center justify-between font-mono text-[1.75cqw] font-semibold uppercase tracking-[0.14em]">
+              <span className="flex items-center gap-[1cqw]">
+                <span className="h-[1.5cqw] w-[1.5cqw] rounded-full bg-[#FF8A5B]" />
+                Sundown
+              </span>
+              <span className="text-[#E6EFE8]">Line-up · Stay</span>
+            </div>
 
-            <div className="relative">
-              <span className="inline-flex items-center rounded-full bg-[#E9BA66] px-[2.2cqw] py-[0.95cqw] font-mono text-[1.85cqw] font-bold uppercase tracking-[0.14em] text-[#151B2C]">
-                21–23 Nov · Goa
-              </span>
-              <p className="mt-[2.4cqw] font-display text-[10.4cqw] font-bold leading-[0.8] tracking-[-0.045em]">
-                Sun
-                <br />
-                <span className="text-[#FF8A5B]">down</span>
-              </p>
-              <p className="mt-[2cqw] max-w-[46cqw] text-[2.45cqw] font-medium leading-snug text-[#DCEADF]">
-                3 days of music, food &amp; slow mornings by the sea.
-              </p>
-              <span className="mt-[3.2cqw] inline-flex items-center gap-[1cqw] rounded-full bg-[#FF8A5B] px-[3cqw] py-[1.5cqw] font-mono text-[2.05cqw] font-bold uppercase tracking-[0.1em] text-[#151B2C]">
-                RSVP on WhatsApp
-                <span aria-hidden="true">→</span>
-              </span>
+            <div className="relative mt-[5.4cqw]">
+              <div className="relative">
+                <span className="inline-flex items-center rounded-full bg-[#E9BA66] px-[2.2cqw] py-[0.95cqw] font-mono text-[1.85cqw] font-bold uppercase tracking-[0.14em] text-[#151B2C]">
+                  21–23 Nov · Goa
+                </span>
+                <p className="mt-[2.4cqw] font-display text-[10.4cqw] font-bold leading-[0.8] tracking-[-0.045em] drop-shadow-[0_2cqw_6cqw_rgba(0,0,0,0.5)]">
+                  Sun
+                  <br />
+                  <span className="text-[#FF8A5B]">down</span>
+                </p>
+                <p className="mt-[2cqw] max-w-[46cqw] text-[2.45cqw] font-medium leading-snug text-[#E9F0EA]">
+                  3 days of music, food &amp; slow mornings by the sea.
+                </p>
+                <span className="mt-[3.2cqw] inline-flex items-center gap-[1cqw] rounded-full bg-[#FF8A5B] px-[3cqw] py-[1.5cqw] font-mono text-[2.05cqw] font-bold uppercase tracking-[0.1em] text-[#151B2C]">
+                  RSVP on WhatsApp
+                  <span aria-hidden="true">→</span>
+                </span>
+              </div>
             </div>
           </div>
         </div>

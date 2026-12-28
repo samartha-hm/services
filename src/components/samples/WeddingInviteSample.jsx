@@ -1,10 +1,24 @@
 /**
  * Sample concept: luxury arch wedding e-invite.
- * Fictional names & venue-free details. Decorative only (aria-hidden parent).
+ * Fictional cartoon-style names & venue details. Decorative only (aria-hidden parent).
+ * Stock photo: Unsplash (free license) — self-hosted in src/assets/samples/wedding.webp.
  */
+import weddingPhoto from '../../assets/samples/wedding.webp';
+
 export default function WeddingInviteSample() {
   return (
-    <div className="absolute inset-0 bg-[#0E251B]">
+    <div className="absolute inset-0 overflow-hidden bg-[#0E251B]">
+      {/* Full-bleed wedding photo, tinted to sit under the invite */}
+      <img
+        src={weddingPhoto}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full scale-[1.16] object-cover object-[60%_44%]"
+      />
+      <div className="absolute inset-0 bg-[#081711]/45" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,12,0.62)_0%,rgba(6,18,12,0.12)_38%,rgba(6,18,12,0.74)_100%)]" />
+
       {/* Ambient glow & concentric rings */}
       <span className="absolute -right-[16cqw] -top-[14cqw] h-[58cqw] w-[58cqw] rounded-full bg-[#E9BA66]/15 blur-[7cqw]" />
       <span className="absolute -bottom-[22cqw] -left-[18cqw] h-[64cqw] w-[64cqw] rounded-full border border-[#E9BA66]/20" />
@@ -40,7 +54,7 @@ export default function WeddingInviteSample() {
       </svg>
 
       {/* Arch invitation card */}
-      <div className="absolute left-1/2 top-[47%] w-[64cqw] -translate-x-1/2 -translate-y-1/2">
+      <div className="absolute left-1/2 top-[47%] w-[62cqw] -translate-x-1/2 -translate-y-1/2">
         <div className="overflow-hidden rounded-b-[3.2cqw] rounded-t-[32cqw] bg-[#FBF7EE] p-[2.2cqw] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.65)] ring-1 ring-[#C9A15B]">
           <div className="rounded-b-[2cqw] rounded-t-[29.5cqw] border border-[#C9A15B]/80 px-[4.6cqw] pb-[6.4cqw] pt-[10.6cqw] text-center">
             <p className="font-mono text-[2.35cqw] font-semibold uppercase tracking-[0.24em] text-[#7C4F17]">
@@ -48,11 +62,11 @@ export default function WeddingInviteSample() {
             </p>
 
             <p className="mt-[3.2cqw] font-display text-[11.4cqw] font-bold leading-[0.86] tracking-[-0.04em] text-[#0F3422]">
-              Aanya
+              Tinku
               <span className="mx-auto my-[1cqw] block font-display text-[6.4cqw] font-medium leading-none text-[#7C4F17]">
                 &amp;
               </span>
-              Vihaan
+              Rinku
             </p>
 
             <div className="mx-auto mt-[3.2cqw] flex w-[24cqw] items-center gap-[1.5cqw]">
@@ -79,7 +93,7 @@ export default function WeddingInviteSample() {
       <div className="absolute bottom-[12.5cqw] right-[8.5cqw] flex h-[20cqw] w-[20cqw] -rotate-6 items-center justify-center rounded-full bg-[#E9BA66] text-center text-[#0B2819] shadow-[0_8px_18px_-6px_rgba(0,0,0,0.55)]">
         <span className="absolute inset-[1.5cqw] rounded-full border border-dashed border-[#0B2819]/50" />
         <span className="font-display text-[3.4cqw] font-bold leading-[1.05] tracking-[-0.02em]">
-          A &amp; V
+          T &amp; R
           <span className="mt-[0.5cqw] block font-mono text-[2.05cqw] font-semibold tracking-[0.12em]">
             14·02·27
           </span>
