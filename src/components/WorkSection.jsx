@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
 import { PORTFOLIO_ITEMS } from '../data/portfolio';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { buildWhatsAppUrl } from '../utils/links';
@@ -130,19 +130,25 @@ export default function WorkSection({ onAddToQuote }) {
           </div>
         </div>
 
-        <p className="mt-10 border-t border-white/10 pt-6 text-sm leading-relaxed text-paper/70">
-          One live website so far — more work is in progress. Need to see recent video edits,
-          thumbnails, or social media samples?{' '}
+        <div className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-sm leading-relaxed text-paper/70">
+            <span className="font-semibold text-paper">
+              One live website so far — more work is in progress.
+            </span>{' '}
+            Looking for video editing, design, or social media? We share relevant samples for
+            your industry on WhatsApp.
+          </p>
           <a
             href={askSamplesHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center font-semibold text-ochre-300 underline underline-offset-4 transition-colors hover:text-ochre-200"
+            className="btn-press inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-ochre-300/50 bg-white/[0.06] px-5 text-sm font-semibold text-ochre-200 transition-colors hover:bg-white/[0.12] sm:w-auto"
           >
-            Ask on WhatsApp
-          </a>{' '}
-          and we&apos;ll share relevant samples for your industry.
-        </p>
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <span>Ask for samples</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -229,10 +229,24 @@ export default function ServicesSection({ onAddToQuote }) {
               );
             })}
 
-            <p className="mt-5 text-xs leading-relaxed text-muted">
-              All prices are starting rates in INR. Custom scopes are welcome — build an estimate
-              to see a running total, then we&apos;ll confirm the exact quote before work starts.
-            </p>
+            <div className="mt-5">
+              <p className="text-xs leading-relaxed text-muted">
+                All prices are starting rates in INR. Custom scopes are welcome — build an estimate
+                to see a running total, then we&apos;ll confirm the exact quote before work starts.
+              </p>
+              <a
+                href={buildWhatsAppUrl(
+                  SITE_CONFIG.whatsappNumberRaw,
+                  "Hi! I'd like to see relevant samples for my industry before deciding on a service."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800 sm:min-h-0"
+              >
+                <span>Want samples before you decide? Ask on WhatsApp</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

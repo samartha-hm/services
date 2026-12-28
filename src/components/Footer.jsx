@@ -83,7 +83,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {SITE_CONFIG.studioName}. All rights reserved.
           </span>
           <span>
-            Pan-India &amp; remote · Websites · Social · Design · Video · Invites
+            India &amp; worldwide, remote · Websites · Social · Design · Video · Events
           </span>
         </div>
       </div>

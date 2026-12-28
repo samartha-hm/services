@@ -1,6 +1,6 @@
 # Sarga — Services Showcase & Quote Website
 
-**Every digital chapter, under one roof.** A responsive React + Vite + Tailwind CSS studio website showcasing Web Development, Social Media Management, Graphic Design, and Video Editing — plus an **Occasions & Events** section for wedding cards, video invitations, caricature invites, save-the-date videos and event websites — with transparent INR pricing, a light quote estimator, the live **Pradya Cafe House** case study, and direct WhatsApp (`+91 80733 39032`), phone, and email contact.
+**Every digital chapter, under one roof.** A responsive React + Vite + Tailwind CSS studio website for a remote digital studio in India working with clients worldwide — showcasing Web Development, Social Media Management, Graphic Design, and Video Editing, plus an **Occasions & Events** section for invites, videos and event pages for every occasion — with transparent INR pricing, a light quote estimator, the live **Pradya Cafe House** case study, and direct WhatsApp (`+91 80733 39032`), phone, and email contact.
 
 > **Brand meaning:** *Sarga* (सर्ग / ಸರ್ಗ) means **creation**, and also a **chapter or canto** of a poem, and **nature** — see `reference-data/BRAND_NOTES.md` for the full brand data and source notes.
 
@@ -17,7 +17,7 @@ All brand copy, contact details, prices, and portfolio entries live under `src/d
 4. **Quote Estimator Options (`src/data/quoteOptions.js`)**
    - Edit `QUOTE_GROUPS` and `QUOTE_ADDONS`; keep prices aligned with `services.js` and `bundles.js`.
 5. **Occasions & Events (`src/data/occasions.js`)**
-   - Edit `OCCASION_SERVICES` (wedding cards, video invitations, caricature invites, save-the-date videos, event websites, celebration invites, business event invites) and `OCCASION_EXTRAS`; these custom-quoted starting points power the Occasions section.
+   - Edit `OCCASION_SERVICES` (digital e-invites, event & celebration reels, wedding & multi-function cards, save-the-date videos, business & corporate event invites, caricature & illustrated invites, animated video invitations, event websites & RSVP pages) and `OCCASION_EXTRAS`; these custom-quoted starting points power the Occasions section.
 6. **Work & Client Reviews (`src/data/portfolio.js`, `src/data/reviews.js`)**
    - Append new real projects to `PORTFOLIO_ITEMS` and real client quotes to `VERIFIED_REVIEWS`. Never invent clients, metrics, logos, or reviews.
 

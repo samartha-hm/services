@@ -35,6 +35,10 @@ export default function ContactSection() {
               Send a WhatsApp message with your business and what you need. We&apos;ll reply with a
               clear scope, timeline and price — no obligation.
             </p>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-paper/60">
+              Independent studio — you talk directly with the person doing the work. No account
+              managers, no hand-offs.
+            </p>
           </div>
 
           <div className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
@@ -110,9 +114,9 @@ export default function ContactSection() {
             </p>
 
             <p className="mt-3 text-xs leading-relaxed text-paper/65">
-              Serving businesses, creators and families across India and remotely worldwide.
-              Websites, social media, graphic design, video editing and celebration invites under
-              one roof.
+              Serving businesses, creators and families in India and worldwide — everything
+              remote. Websites, social media, graphic design, video editing and event invites
+              under one roof.
             </p>
           </div>
 

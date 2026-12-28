@@ -14,7 +14,7 @@ export const SITE_CONFIG = {
   whatsappDisplay: '+91 80733 39032',
 
   email: 'samarth.h.m.gadikal@gmail.com',
-  availabilityNote: 'Mon – Sat, 10:00 AM – 8:00 PM IST · Pan-India & Remote',
+  availabilityNote: 'Mon – Sat, 10:00 AM – 8:00 PM IST · Working with clients worldwide',
 
   // Add social profile URLs below when ready; empty entries stay hidden cleanly.
   socialLinks: [

@@ -39,7 +39,7 @@ Each service is a new chapter in the same story, created **under one roof**.
 ## How the brand describes itself
 
 - **Short name:** Sarga
-- **Descriptor:** Sarga is a full-service remote digital studio in India offering web development, social media management, graphic design, and video editing with clear INR pricing.
+- **Descriptor:** Sarga is a full-service remote digital studio based in India, working with clients worldwide — web development, social media management, graphic design, video editing, and digital invites & event pages for every occasion, with clear INR pricing.
 - **Tagline:** Every digital chapter, under one roof.
 - **Positioning:** One independent studio covering four digital services; transparent scope and fixed INR pricing; practical, warm, editorial, approachable-premium.
 - **Real proof only:** Pradya Cafe House — https://simply1git.github.io/pradya-cafe-house/ (never invent client names, logos, reviews, or results).
@@ -48,7 +48,7 @@ Each service is a new chapter in the same story, created **under one roof**.
 
 - **WhatsApp & Direct Phone:** `+91 80733 39032` (`918073339032`)
 - **Email:** `samarth.h.m.gadikal@gmail.com`
-- **Availability:** `Mon – Sat, 10:00 AM – 8:00 PM IST · Pan-India & Remote`
+- **Availability:** `Mon – Sat, 10:00 AM – 8:00 PM IST · Working with clients worldwide`
 - **Live site:** https://samartha-hm.github.io/services/
 - **Repository (`main`):** https://github.com/samartha-hm/services
 

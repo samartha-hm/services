@@ -151,7 +151,7 @@ export default function HeroSection() {
             </div>
           </dl>
           <p className="mt-4 text-xs leading-relaxed text-muted">
-            Mon–Sat · 10 AM–8 PM IST · Pan-India &amp; remote
+            Mon–Sat · 10 AM–8 PM IST · India &amp; worldwide, remote
           </p>
         </div>
       </div>

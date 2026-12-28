@@ -59,6 +59,11 @@ export default function QuoteEstimator({ preset }) {
   const summaryRef = useRef(null);
   const tabRefs = useRef({});
 
+  const eventHref = buildWhatsAppUrl(
+    SITE_CONFIG.whatsappNumberRaw,
+    `Hi ${SITE_CONFIG.studioName}! I'm planning an event and would like a custom quote for invites, a video or an event page.`
+  );
+
   useEffect(() => {
     if (!preset?.category || !preset?.optionId) return;
 
@@ -238,13 +243,24 @@ export default function QuoteEstimator({ preset }) {
             </p>
           </div>
 
-          <a
-            href="#pricing"
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 self-start text-sm font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800 sm:self-auto"
-          >
-            <span>Compare ready-made packages</span>
-            <ArrowDown className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <div className="flex shrink-0 flex-col items-start gap-0.5 sm:items-end">
+            <a
+              href="#pricing"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800"
+            >
+              <span>Compare ready-made packages</span>
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={eventHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800"
+            >
+              <span>Planning an event? Get an occasion quote</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">

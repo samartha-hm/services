@@ -41,7 +41,7 @@ function OccasionPreview() {
         <div className="flex items-center justify-between gap-2">
           <Heart className="h-4 w-4 shrink-0 text-forest-700" />
           <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-muted">
-            Wedding invite
+            Celebration invite
           </span>
         </div>
 
@@ -109,7 +109,7 @@ export default function OccasionsSection() {
 
   const whatsappHref = buildWhatsAppUrl(
     SITE_CONFIG.whatsappNumberRaw,
-    `Hi ${SITE_CONFIG.studioName}! I'm planning a wedding / event and would like to discuss digital invites, a video invitation or an event website.`
+    `Hi ${SITE_CONFIG.studioName}! I'm planning an event and would like to discuss digital invites, a video invitation or an event website.`
   );
 
   return (
@@ -118,14 +118,13 @@ export default function OccasionsSection() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="min-w-0 lg:col-span-7">
             <h2 className="font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.7rem]">
-              Wedding cards, video invites{' '}
-              <span className="text-forest-700">&amp; event pages.</span>
+              Invites, videos &amp; event pages{' '}
+              <span className="text-forest-700">for every occasion.</span>
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              Beyond business websites and monthly content, we design the digital side of your
-              celebrations — from animated wedding invitations and caricature cards to a full
-              wedding website with schedule, maps and RSVP. Birthdays, engagements, launches and
-              corporate events are welcome too.
+              Weddings, birthdays, engagements, baby showers, housewarmings, graduations, store
+              launches and conferences — we design the digital side of your event and deliver it
+              remotely, anywhere in the world.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -139,17 +138,21 @@ export default function OccasionsSection() {
                 <span>Plan my event on WhatsApp</span>
               </a>
               <a
-                href="#quote"
+                href="#services"
                 className="btn-press inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#C9C2B5] bg-white px-5 text-sm font-semibold text-ink hover:bg-stoneband sm:w-auto"
               >
-                <span>Build a business quote</span>
+                <span>See core services</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
-            <p className="mt-4 max-w-xl text-xs leading-relaxed text-muted">
-              Starting rates below are in INR. Send your date, language and references on WhatsApp
-              and we&apos;ll confirm the exact scope, timeline and price before starting.
+            <p className="mt-4 flex max-w-xl items-start gap-2 text-xs leading-relaxed text-muted">
+              <Globe className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest-700" aria-hidden="true" />
+              <span>
+                Starting rates in INR. Based in India and delivering remotely worldwide — send your
+                date, city/country, language and references on WhatsApp and we&apos;ll confirm the
+                exact scope, timeline and price before starting.
+              </span>
             </p>
           </div>
 
@@ -265,7 +268,7 @@ export default function OccasionsSection() {
                             {formatINR(service.startingPrice)}
                           </p>
                           <p className="mt-2 text-xs leading-relaxed text-muted">
-                            Custom quoted — share your date, language and references for a
+                            Custom quoted — share your event, date, language and references for a
                             confirmed scope and timeline.
                           </p>
                         </div>
@@ -304,8 +307,9 @@ export default function OccasionsSection() {
             ))}
           </ul>
           <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted">
-            Have a different idea? Tell us the occasion, the deadline and the look you like — if it
-            can be designed, edited or built, we&apos;ll tell you honestly and quote it clearly.
+            Have a different occasion or idea? Tell us the event, deadline and the look you like —
+            we deliver online, worldwide. If it can be designed, edited or built, we&apos;ll tell
+            you honestly and quote it clearly.
           </p>
         </div>
       </div>
