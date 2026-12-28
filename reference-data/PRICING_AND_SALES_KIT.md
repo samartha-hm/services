@@ -154,3 +154,16 @@
 > We also edit celebration and function reels from ₹899, and make matching posters, stickers and highlight films. Business launches, conferences and corporate events are welcome too.  
 > Delivered remotely, anywhere in the world. Full pricing: https://samartha-hm.github.io/services/  
 > Share your event, date, city/country, language and a reference you like, and I’ll confirm the exact quote!
+
+---
+
+## 5. Common Client Q&A (Mirrors the Site FAQ `#faq` + `FAQPage` Schema)
+
+Keep these answers aligned with `src/data/faqs.js` and the `FAQPage` JSON-LD in `index.html`.
+
+- **Can the price be adjusted to my budget?** Yes — listed prices are honest starting points, not fixed verdicts. Ask for the idea and the budget in their head; suggest what fits, what to trim, and where to meet in the middle. Final scope, price and timeline are confirmed in writing.
+- **How do revisions work?** 2 structured revision rounds on packages (1 round on single items under ₹1,000). Collect all feedback in one pass per round; extra rounds are quoted upfront.
+- **Do you work with clients outside India?** Yes — based in India (Mon–Sat, 10 AM–8 PM IST), working remotely worldwide. Calls on WhatsApp or Google Meet; previews and files shared online.
+- **How do payments and timelines work?** Websites and brand kits: 50% advance, balance on preview approval. Monthly plans billed upfront. Other projects follow agreed milestones. Timelines start once client content/details arrive.
+- **Can clients start with one service and add more later?** Yes — most start with one clear need and add social, design or video support later. Build a combined estimate in the quote builder and shape the plan around what is already live.
+- **Can clients see samples before booking?** Yes — open the live Pradya Cafe House website, share relevant industry samples on WhatsApp, and use the three clearly-labelled in-house **sample concepts** in the Work section (never present as client work). No invented logos, metrics or reviews.
