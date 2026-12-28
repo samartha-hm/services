@@ -6,6 +6,12 @@ export default function PhoneMockup({ project, className = '', priority = false 
       <div className="overflow-hidden rounded-[20px] bg-paper">
         <img
           src={project.mobileImage}
+          srcSet={
+            project.mobileImageSmall
+              ? `${project.mobileImageSmall} 480w, ${project.mobileImage} 780w`
+              : undefined
+          }
+          sizes="(min-width: 640px) 238px, 214px"
           alt={project.mobileAlt}
           width={390}
           height={844}

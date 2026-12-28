@@ -53,12 +53,80 @@
       content="Sarga — Every digital chapter, under one roof. Live work: Pradya Cafe House."
     />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Self-hosted fonts: preload the key latin faces to avoid a third-party round trip -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="./fonts/onest-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
+    <link
+      rel="preload"
+      href="./fonts/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./fonts/jetbrains-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <style>
+      /* latin-ext includes the INR rupee sign (U+20B9) used across pricing */
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('./fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('./fonts/bricolage-grotesque-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        font-style: normal;
+        font-weight: 400 600;
+        font-display: swap;
+        src: url('./fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        font-style: normal;
+        font-weight: 400 600;
+        font-display: swap;
+        src: url('./fonts/jetbrains-mono-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Onest';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('./fonts/onest-latin-ext.woff2') format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Onest';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('./fonts/onest-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+    </style>
 
     <script type="application/ld+json">
       {
@@ -143,6 +211,62 @@
             }
           ]
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can the price be adjusted to my budget?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The prices on this site are honest starting points, not fixed verdicts. Tell us your idea and the budget in your head — we'll suggest what fits, what to trim, and where we can meet in the middle. Final scope, price and timeline are always confirmed in writing before work starts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do revisions work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Packages include 2 structured revision rounds (1 round on single items under ₹1,000). We collect all your feedback in one pass per round so changes stay quick and focused. Extra rounds are quoted upfront, never added as a surprise."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you work with clients outside India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — we're based in India (Mon–Sat, 10 AM–8 PM IST) and work remotely with clients worldwide. Calls happen on WhatsApp or Google Meet, and updates, previews and files are shared online, so time zones aren't a blocker."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do payments and timelines work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Websites and brand kits start with a 50% advance, with the balance on preview approval. Monthly plans are billed upfront, and other projects follow milestones we agree before starting. Timelines begin once your content — clips, photos, event details or logins — reaches us."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I start with one service and add more later?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Absolutely. Most clients start with one clear need — a website, a reel pack, an event invite — and add social media, design or video support when it makes sense. Build a combined estimate any time and we'll shape the plan around what's already live."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see samples before booking?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can open one real, live website on this page (Pradya Cafe House), and we share relevant samples for your industry on WhatsApp. The three sample pieces on this page are clearly labelled in-house concepts — we don't publish invented client logos or fake reviews."
+            }
+          }
+        ]
       }
     </script>
   </head>

@@ -6,9 +6,11 @@ import ServicesSection from './components/ServicesSection';
 import OccasionsSection from './components/OccasionsSection';
 import QuoteEstimator from './components/QuoteEstimator';
 import PricingSection from './components/PricingSection';
+import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import PriceFlexRail from './components/PriceFlexRail';
+import MobileWhatsAppFab from './components/MobileWhatsAppFab';
 
 export default function App() {
   const [quotePreset, setQuotePreset] = useState(null);
@@ -27,10 +29,12 @@ export default function App() {
         <OccasionsSection />
         <QuoteEstimator preset={quotePreset} />
         <PricingSection />
+        <FaqSection />
         <ContactSection />
       </main>
       <Footer />
       <PriceFlexRail />
+      <MobileWhatsAppFab />
     </div>
   );
 }

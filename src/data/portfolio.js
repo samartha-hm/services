@@ -7,7 +7,9 @@
  * 3. Never invent clients, results, or reviews — only real delivered work.
  */
 import pradyaDesktop from '../assets/images/pradya-desktop.jpg';
+import pradyaDesktopSmall from '../assets/images/pradya-desktop-720.jpg';
 import pradyaMobile from '../assets/images/pradya-mobile.jpg';
+import pradyaMobileSmall from '../assets/images/pradya-mobile-480.jpg';
 
 export const PORTFOLIO_ITEMS = [
   {
@@ -46,7 +48,9 @@ export const PORTFOLIO_ITEMS = [
     liveUrl: 'https://simply1git.github.io/pradya-cafe-house/',
     ctaLabel: 'Open live website',
     desktopImage: pradyaDesktop,
+    desktopImageSmall: pradyaDesktopSmall,
     mobileImage: pradyaMobile,
+    mobileImageSmall: pradyaMobileSmall,
     desktopAlt:
       'Pradya Cafe House homepage with a warm dark cafe design, menu links, live open timings and a WhatsApp order button',
     mobileAlt:

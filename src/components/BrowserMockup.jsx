@@ -48,6 +48,12 @@ export default function BrowserMockup({
 
       <img
         src={project.desktopImage}
+        srcSet={
+          project.desktopImageSmall
+            ? `${project.desktopImageSmall} 720w, ${project.desktopImage} 1440w`
+            : undefined
+        }
+        sizes="(min-width: 1024px) 780px, calc(100vw - 40px)"
         alt={project.desktopAlt}
         width={1440}
         height={960}

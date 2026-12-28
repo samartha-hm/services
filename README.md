@@ -20,8 +20,11 @@ All brand copy, contact details, prices, and portfolio entries live under `src/d
    - Edit `OCCASION_SERVICES` (digital e-invites, event & celebration reels, wedding & multi-function cards, save-the-date videos, business & corporate event invites, caricature & illustrated invites, animated video invitations, event websites & RSVP pages) and `OCCASION_EXTRAS`; these custom-quoted starting points power the Occasions section.
 6. **Work & Client Reviews (`src/data/portfolio.js`, `src/data/reviews.js`)**
    - Append new real projects to `PORTFOLIO_ITEMS` and real client quotes to `VERIFIED_REVIEWS`. Never invent clients, metrics, logos, or reviews.
+   - `src/components/SampleConcepts.jsx` holds the three clearly-labelled in-house sample concepts (fictional names/brands) — keep them marked as sample concepts, never as client work.
+7. **FAQ (`src/data/faqs.js`)**
+   - Edit `FAQS`; keep answers in sync with the `FAQPage` JSON-LD in `index.html` and the FAQ summary in `public/llms.txt`.
 
-Brand assets live in `public/`: `favicon.svg`, `apple-touch-icon.png`, `og-image.png` (1200×630), `llms.txt`, `robots.txt`, and `sitemap.xml`.
+Static assets live in `public/`: `favicon.svg`, `apple-touch-icon.png`, `og-image.png` (1200×630), `llms.txt`, `robots.txt`, `sitemap.xml`, and self-hosted fonts in `public/fonts/` (Bricolage Grotesque, Onest, JetBrains Mono — latin + latin-ext for the ₹ sign).
 
 ## Local Development & Verification
 

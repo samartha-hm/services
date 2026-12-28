@@ -11,7 +11,7 @@
 
 ## 1. Live Rate Card (INR `₹` Pricing — Synced With `src/data/`)
 
-*(Structured for strong client value-for-money and healthy studio profit margins. Adjust only when custom scope warrants it.)*
+*(Starting points, not final verdicts — the site's Price Note invites clients to share their budget and we adjust scope, trimming scope rather than quality. Final scope, price and timeline are always confirmed in writing. Structured for strong client value-for-money and healthy studio profit margins.)*
 
 ### Pillar 1: Web Development (One-Time Static Frontend Build)
 
@@ -131,8 +131,10 @@
 
 ### C. Sending Your Showcase After a Call or Inquiry
 > Hi [Name], great speaking with you!  
-> Here is our services page with clear INR pricing across **Web Development, Social Media, Graphic Design, Video Editing, and invites & event pages for every occasion**:  
+> Here is our services page with clear INR pricing across **Web Development, Social Media, Graphic Design, Video Editing, and invites & event pages for every occasion**:
 > https://samartha-hm.github.io/services/
+>
+> Treat the listed prices as starting points, not final verdicts — tell me your idea and the budget in your head, and I’ll suggest what fits and what to trim.
 >
 > Feel free to message which package or standalone service fits [Business Name] best, and I’ll confirm scope and timeline right away.
 >

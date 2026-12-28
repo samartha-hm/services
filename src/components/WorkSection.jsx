@@ -4,6 +4,7 @@ import { SITE_CONFIG } from '../data/siteConfig';
 import { buildWhatsAppUrl } from '../utils/links';
 import BrowserMockup from './BrowserMockup';
 import PhoneMockup from './PhoneMockup';
+import SampleConcepts from './SampleConcepts';
 
 export default function WorkSection({ onAddToQuote }) {
   const work = PORTFOLIO_ITEMS[0];
@@ -44,7 +45,6 @@ export default function WorkSection({ onAddToQuote }) {
               href={work.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Open the live website for ${work.title}`}
               className="block rounded-2xl transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ochre-300"
             >
               <BrowserMockup project={work} tone="dark" />
@@ -130,10 +130,12 @@ export default function WorkSection({ onAddToQuote }) {
           </div>
         </div>
 
+        <SampleConcepts />
+
         <div className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-sm leading-relaxed text-paper/70">
             <span className="font-semibold text-paper">
-              One live website so far — more work is in progress.
+              One live website so far — more client work is in progress.
             </span>{' '}
             Looking for video editing, design, or social media? We share relevant samples for
             your industry on WhatsApp.

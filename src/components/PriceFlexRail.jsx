@@ -71,11 +71,6 @@ export default function PriceFlexRail() {
         type="button"
         aria-expanded={open}
         aria-controls="price-flex-panel"
-        aria-label={
-          open
-            ? 'Close the flexible pricing note'
-            : 'Flexible pricing: prices are a starting point, not a final verdict. Open the price note.'
-        }
         onClick={() => setOpen((prev) => !prev)}
         className="btn-press price-rail group fixed inset-y-0 right-0 z-40 flex w-11 flex-col items-center justify-between border-l border-ochre-300/40 bg-forest-900 py-4 text-paper shadow-[-12px_0_28px_-24px_rgba(7,27,17,0.9)] hover:bg-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ochre-200"
       >
@@ -86,10 +81,7 @@ export default function PriceFlexRail() {
           <Asterisk className="h-4 w-4" />
         </span>
 
-        <span
-          className="flex min-h-0 flex-1 items-center justify-center overflow-hidden py-3"
-          aria-hidden="true"
-        >
+        <span className="flex min-h-0 flex-1 items-center justify-center overflow-hidden py-3">
           <span className="whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-paper/90 [writing-mode:vertical-rl]">
             Prices are a starting point — not a final verdict
             <span className="hidden text-ochre-300 [@media(min-height:720px)]:inline">
@@ -106,6 +98,10 @@ export default function PriceFlexRail() {
           aria-hidden="true"
         >
           {open ? <X className="h-3.5 w-3.5" /> : <MessageCircle className="h-3.5 w-3.5" />}
+        </span>
+
+        <span className="sr-only">
+          {open ? 'Close the flexible pricing note' : 'Open the flexible pricing note'}
         </span>
       </button>
 

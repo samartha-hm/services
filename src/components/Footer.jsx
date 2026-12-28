@@ -9,6 +9,7 @@ const FOOTER_LINKS = [
   { href: '#occasions', label: 'Occasions' },
   { href: '#quote', label: 'Build a quote' },
   { href: '#pricing', label: 'Pricing' },
+  { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
 ];
 
