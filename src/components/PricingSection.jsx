@@ -22,11 +22,7 @@ export default function PricingSection() {
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-sm font-medium text-forest-700">
-              <span className="inline-flex h-2 w-2 rounded-full bg-forest-700" aria-hidden="true" />
-              Packages &amp; pricing · Transparent INR
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight text-ink sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.6rem]">
               Bundles that save more than they cost.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
@@ -56,8 +52,10 @@ export default function PricingSection() {
               <article
                 key={bundle.id}
                 className={`flex min-w-0 flex-col justify-between rounded-2xl p-6 sm:p-7 ${
+                  isFeatured ? 'order-first lg:order-none' : ''
+                } ${
                   isFeatured
-                    ? 'border-2 border-forest-700 bg-forest-900 text-paper shadow-frame'
+                    ? 'surface-dark border-2 border-forest-700 bg-forest-900 text-paper shadow-frame'
                     : 'border border-hairline bg-white text-ink'
                 }`}
               >
@@ -234,9 +232,17 @@ export default function PricingSection() {
             </div>
           )}
 
-          <p className="mt-5 border-t border-hairline pt-4 text-xs leading-relaxed text-muted">
-            {SITE_CONFIG.termsSummary}
-          </p>
+          <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-1.5 border-t border-hairline pt-4 text-xs leading-relaxed text-muted sm:grid-cols-2">
+            {SITE_CONFIG.terms.map((term) => (
+              <li key={term} className="flex items-start gap-2">
+                <span
+                  className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-muted/70"
+                  aria-hidden="true"
+                />
+                <span>{term}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

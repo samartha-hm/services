@@ -1,5 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Check, MessageCircle, RotateCcw } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  MessageCircle,
+  RotateCcw,
+} from 'lucide-react';
 import { QUOTE_ADDONS, QUOTE_GROUPS } from '../data/quoteOptions';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { buildWhatsAppUrl, formatINR } from '../utils/links';
@@ -22,19 +29,58 @@ const DEFAULT_ADDONS = {
   care: false,
 };
 
+const SHORT_GROUP_LABELS = {
+  web: 'Website',
+  social: 'Social',
+  design: 'Design',
+  video: 'Video',
+};
+
 function formatOptionPrice(price, period) {
   if (period === 'none' || !price) return '—';
   return `${formatINR(price)}${period === 'monthly' ? '/mo' : ''}`;
 }
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 export default function QuoteEstimator({ preset }) {
   const [selections, setSelections] = useState(DEFAULT_SELECTIONS);
   const [addons, setAddons] = useState(DEFAULT_ADDONS);
+  const [activeGroup, setActiveGroup] = useState(QUOTE_GROUPS[0].id);
+  const [addedNote, setAddedNote] = useState('');
+  const noteTimer = useRef(null);
+  const groupsTopRef = useRef(null);
+  const summaryRef = useRef(null);
+  const tabRefs = useRef({});
 
   useEffect(() => {
     if (!preset?.category || !preset?.optionId) return;
+
     setSelections((prev) => ({ ...prev, [preset.category]: preset.optionId }));
+    setActiveGroup(preset.category);
+
+    const group = QUOTE_GROUPS.find((item) => item.id === preset.category);
+    const option = group?.options.find((item) => item.id === preset.optionId);
+    if (option) {
+      setAddedNote(`Added to your estimate: ${option.name}`);
+    }
+
+    if (noteTimer.current) window.clearTimeout(noteTimer.current);
+    noteTimer.current = window.setTimeout(() => setAddedNote(''), 7000);
   }, [preset]);
+
+  useEffect(
+    () => () => {
+      if (noteTimer.current) window.clearTimeout(noteTimer.current);
+    },
+    []
+  );
 
   const handleSelect = (groupId, optionId) => {
     setSelections((prev) => ({ ...prev, [groupId]: optionId }));
@@ -46,6 +92,39 @@ export default function QuoteEstimator({ preset }) {
   const handleReset = () => {
     setSelections(DEFAULT_SELECTIONS);
     setAddons(DEFAULT_ADDONS);
+    setAddedNote('');
+    if (noteTimer.current) window.clearTimeout(noteTimer.current);
+  };
+
+  const isGroupChosen = (group) => {
+    const option = group.options.find((item) => item.id === selections[group.id]);
+    return Boolean(option && option.period !== 'none');
+  };
+
+  const scrollToGroups = () => {
+    groupsTopRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+
+  const scrollToSummary = () => {
+    summaryRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+
+  const handleMobileStep = (targetId) => {
+    if (targetId) {
+      setActiveGroup(targetId);
+      window.requestAnimationFrame(() => {
+        scrollToGroups();
+        tabRefs.current[targetId]?.focus({ preventScroll: true });
+      });
+    } else {
+      scrollToSummary();
+    }
   };
 
   const websiteSelected = Boolean(selections.web && selections.web !== 'web-none');
@@ -89,8 +168,9 @@ export default function QuoteEstimator({ preset }) {
   const hasOneTime = totals.oneTime > 0;
   const hasMonthly = totals.monthly > 0;
   const headlineAmount = totals.oneTime + totals.monthly;
-  const headlineLabel =
-    hasOneTime && hasMonthly
+  const headlineLabel = !hasItems
+    ? 'Running total'
+    : hasOneTime && hasMonthly
       ? 'First-month estimate'
       : hasMonthly
         ? 'Monthly estimate'
@@ -135,24 +215,26 @@ export default function QuoteEstimator({ preset }) {
     return buildWhatsAppUrl(SITE_CONFIG.whatsappNumberRaw, lines.join('\n'));
   }, [chosenAddons, chosenItems, hasItems, hasMonthly, hasOneTime, headlineAmount, totals]);
 
+  const activeIndex = QUOTE_GROUPS.findIndex((group) => group.id === activeGroup);
+  const nextGroup = QUOTE_GROUPS[activeIndex + 1] ?? null;
+  const liveTotalText = hasItems
+    ? `Estimate updated: ${headlineLabel} ${formatINR(headlineAmount)}${
+        headlineSuffix ? ' per month' : ''
+      }.`
+    : 'No services selected yet.';
+
   return (
-    <section
-      id="quote"
-      className="scroll-mt-20 border-b border-hairline bg-[#EFEBE2]"
-    >
+    <section id="quote" className="scroll-mt-20 border-b border-hairline bg-[#EFEBE2]">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-sm font-medium text-forest-700">
-              <span className="inline-flex h-2 w-2 rounded-full bg-forest-700" aria-hidden="true" />
-              Quick estimate · No sign-up
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight text-ink sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.6rem]">
               Build your quote in a few taps.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
               Pick one option per service — skip anything you don&apos;t need yet. The total
-              updates live, and one tap sends your selection to WhatsApp for confirmation.
+              updates live, and one tap sends your selection to WhatsApp for confirmation. No
+              sign-up needed.
             </p>
           </div>
 
@@ -161,97 +243,192 @@ export default function QuoteEstimator({ preset }) {
             className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 self-start text-sm font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800 sm:self-auto"
           >
             <span>Compare ready-made packages</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-          <div className="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 lg:col-span-8">
-            {QUOTE_GROUPS.map((group) => {
-              const headingId = `quote-heading-${group.id}`;
+        <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+          <div ref={groupsTopRef} className="min-w-0 scroll-mt-24 lg:col-span-8">
+            <div className="md:hidden">
+              <div className="mb-2 flex items-center justify-between px-0.5 text-xs text-muted">
+                <span>Choose a category</span>
+                <span aria-hidden="true">
+                  {activeIndex + 1} of {QUOTE_GROUPS.length}
+                </span>
+              </div>
 
-              return (
-                <fieldset
-                  key={group.id}
-                  aria-labelledby={headingId}
-                  className="min-w-0 rounded-2xl border border-hairline bg-white p-4 sm:p-5"
-                >
-                  <div className="mb-4">
-                    <h3
-                      id={headingId}
-                      className="font-display text-xl font-bold tracking-tight text-ink"
+              <div className="grid grid-cols-4 gap-1.5 rounded-xl border border-hairline bg-white p-1.5">
+                {QUOTE_GROUPS.map((group) => {
+                  const isActive = activeGroup === group.id;
+                  const chosen = isGroupChosen(group);
+
+                  return (
+                    <button
+                      key={group.id}
+                      ref={(node) => {
+                        tabRefs.current[group.id] = node;
+                      }}
+                      type="button"
+                      onClick={() => setActiveGroup(group.id)}
+                      aria-pressed={isActive}
+                      aria-controls={`quote-group-${group.id}`}
+                      className={`btn-press inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-1.5 text-xs font-semibold transition-colors ${
+                        isActive
+                          ? 'bg-forest-700 text-white'
+                          : 'text-muted hover:bg-paper hover:text-ink'
+                      }`}
                     >
-                      {group.legend}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">{group.hint}</p>
-                  </div>
+                      <span>{SHORT_GROUP_LABELS[group.id] ?? group.legend}</span>
+                      {chosen && (
+                        <span
+                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                            isActive ? 'bg-ochre-300' : 'bg-forest-600'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="sr-only">
+                        {chosen ? ', option selected' : ', no option selected'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-                  <div className="space-y-2.5">
-                    {group.options.map((option) => {
-                      const inputId = `quote-${option.id}`;
-                      const isChecked = selections[group.id] === option.id;
+            <div className="mt-4 grid grid-cols-1 gap-5 md:mt-0 md:grid-cols-2">
+              {QUOTE_GROUPS.map((group) => {
+                const headingId = `quote-heading-${group.id}`;
+                const displayOptions = [
+                  ...group.options.filter((option) => option.period !== 'none'),
+                  ...group.options.filter((option) => option.period === 'none'),
+                ];
+                const isActive = activeGroup === group.id;
 
-                      return (
-                        <label
-                          key={option.id}
-                          htmlFor={inputId}
-                          className="quote-option flex min-h-[56px] cursor-pointer items-start gap-3 rounded-xl border border-hairline bg-white p-3"
-                        >
-                          <input
-                            id={inputId}
-                            type="radio"
-                            name={`quote-${group.id}`}
-                            value={option.id}
-                            checked={isChecked}
-                            onChange={() => handleSelect(group.id, option.id)}
-                            className="sr-only"
-                          />
-                          <span
-                            className="option-indicator mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2"
-                            aria-hidden="true"
-                          />
-                          <span className="min-w-0 flex-1">
-                            <span className="flex items-start justify-between gap-3">
-                              <span className="text-sm font-semibold leading-snug text-ink">
-                                {option.name}
+                return (
+                  <fieldset
+                    key={group.id}
+                    id={`quote-group-${group.id}`}
+                    aria-labelledby={headingId}
+                    className={`min-w-0 rounded-2xl border border-hairline bg-white p-4 sm:p-5 ${
+                      isActive ? 'block' : 'hidden'
+                    } md:block`}
+                  >
+                    <div className="mb-4">
+                      <h3
+                        id={headingId}
+                        className="font-display text-xl font-bold tracking-tight text-ink"
+                      >
+                        {group.legend}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-muted">{group.hint}</p>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      {displayOptions.map((option) => {
+                        const inputId = `quote-${option.id}`;
+                        const isChecked = selections[group.id] === option.id;
+                        const isSkip = option.period === 'none';
+
+                        return (
+                          <label
+                            key={option.id}
+                            htmlFor={inputId}
+                            className={`quote-option flex min-h-[56px] cursor-pointer items-start gap-3 rounded-xl border border-hairline p-3 ${
+                              isSkip ? 'is-skip bg-paper/60' : 'bg-white'
+                            }`}
+                          >
+                            <input
+                              id={inputId}
+                              type="radio"
+                              name={`quote-${group.id}`}
+                              value={option.id}
+                              checked={isChecked}
+                              onChange={() => handleSelect(group.id, option.id)}
+                              className="sr-only"
+                            />
+                            <span
+                              className="option-indicator mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2"
+                              aria-hidden="true"
+                            />
+                            <span className="min-w-0 flex-1">
+                              <span className="flex items-start justify-between gap-3">
+                                <span
+                                  className={`text-sm font-semibold leading-snug ${
+                                    isSkip ? 'text-muted' : 'text-ink'
+                                  }`}
+                                >
+                                  {option.name}
+                                </span>
+                                <span
+                                  className={`shrink-0 font-mono text-[13px] font-semibold leading-snug tabular-nums ${
+                                    isSkip ? 'font-medium text-muted' : 'text-ink'
+                                  }`}
+                                >
+                                  {isSkip
+                                    ? 'Skip'
+                                    : formatOptionPrice(option.price, option.period)}
+                                </span>
                               </span>
-                              <span className="shrink-0 font-mono text-[13px] font-semibold leading-snug tabular-nums text-ink">
-                                {formatOptionPrice(option.price, option.period)}
+                              <span className="mt-1 block text-xs leading-relaxed text-muted">
+                                {option.detail}
                               </span>
+                              {option.badge && (
+                                <span className="mt-2 inline-flex rounded-full bg-ochre-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#7A4A12]">
+                                  {option.badge}
+                                </span>
+                              )}
                             </span>
-                            <span className="mt-1 block text-xs leading-relaxed text-muted">
-                              {option.detail}
-                            </span>
-                            {option.badge && (
-                              <span className="mt-2 inline-flex rounded-full bg-ochre-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#7A4A12]">
-                                {option.badge}
-                              </span>
-                            )}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-              );
-            })}
+                          </label>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleMobileStep(nextGroup ? nextGroup.id : null)
+                      }
+                      className="btn-press mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#C9C2B5] bg-paper px-4 text-sm font-semibold text-ink hover:bg-stoneband md:hidden"
+                    >
+                      <span>
+                        {nextGroup ? `Next: ${nextGroup.legend}` : 'Review estimate'}
+                      </span>
+                      {nextGroup ? (
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </fieldset>
+                );
+              })}
+            </div>
           </div>
 
-          <div id="quote-summary" className="min-w-0 lg:col-span-4">
-            <div className="rounded-2xl bg-forest-900 p-5 text-paper shadow-frame sm:p-6 lg:sticky lg:top-24">
+          <div
+            id="quote-summary"
+            ref={summaryRef}
+            className="min-w-0 scroll-mt-24 lg:col-span-4"
+          >
+            <div className="surface-dark rounded-2xl bg-forest-900 p-5 text-paper shadow-frame sm:p-6 lg:sticky lg:top-20">
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ochre-300">
+                <div className="min-w-0">
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-paper">
                     Your estimate
-                  </p>
-                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-paper">
-                    {hasItems ? 'Ready to send' : 'Pick a service'}
                   </h3>
+                  <p
+                    className={`mt-1 text-xs font-semibold ${
+                      hasItems ? 'text-ochre-300' : 'text-paper/65'
+                    }`}
+                  >
+                    {hasItems ? 'Ready to send on WhatsApp.' : 'Pick a service to get started.'}
+                  </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleReset}
-                  disabled={!hasItems && !careSelected}
+                  disabled={!hasItems}
                   className="btn-press inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-white/15 px-3 text-xs font-semibold text-paper/80 transition-colors hover:bg-white/10 hover:text-paper disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -259,22 +436,27 @@ export default function QuoteEstimator({ preset }) {
                 </button>
               </div>
 
+              {addedNote && (
+                <p
+                  role="status"
+                  className="mt-4 flex items-start gap-2 rounded-lg border border-ochre-300/25 bg-ochre-300/10 px-3 py-2 text-xs font-medium leading-relaxed text-ochre-100"
+                >
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ochre-300" aria-hidden="true" />
+                  <span>{addedNote}</span>
+                </p>
+              )}
+
               {hasItems ? (
-                <ul className="mt-5 space-y-3 border-t border-white/10 pt-5">
-                  {chosenItems.map(({ group, option }) => (
+                <ul className="mt-4 space-y-2.5 border-t border-white/10 pt-4">
+                  {chosenItems.map(({ option }) => (
                     <li
                       key={option.id}
                       className="flex items-start justify-between gap-3 text-sm"
                     >
-                      <span className="min-w-0">
-                        <span className="block font-medium leading-snug text-paper">
-                          {option.name}
-                        </span>
-                        <span className="mt-0.5 block text-[11px] text-paper/65">
-                          {group.legend}
-                        </span>
+                      <span className="min-w-0 font-medium leading-snug text-paper">
+                        {option.name}
                       </span>
-                      <span className="shrink-0 font-mono text-[13px] font-semibold tabular-nums text-paper">
+                      <span className="shrink-0 font-mono text-[13px] font-semibold leading-snug tabular-nums text-paper">
                         {formatOptionPrice(option.price, option.period)}
                       </span>
                     </li>
@@ -284,31 +466,28 @@ export default function QuoteEstimator({ preset }) {
                       key={addon.id}
                       className="flex items-start justify-between gap-3 text-sm"
                     >
-                      <span className="min-w-0">
-                        <span className="block font-medium leading-snug text-paper">
-                          {addon.name}
-                        </span>
-                        <span className="mt-0.5 block text-[11px] text-paper/65">Add-on</span>
+                      <span className="min-w-0 font-medium leading-snug text-paper">
+                        {addon.name}
                       </span>
-                      <span className="shrink-0 font-mono text-[13px] font-semibold tabular-nums text-paper">
+                      <span className="shrink-0 font-mono text-[13px] font-semibold leading-snug tabular-nums text-paper">
                         {formatOptionPrice(addon.price, addon.period)}
                       </span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-5 rounded-xl border border-dashed border-white/20 px-4 py-5 text-sm leading-relaxed text-paper/65">
-                  Choose at least one option on the left to see your live estimate. Or message us
-                  directly and we&apos;ll help you pick.
+                <p className="mt-5 border-t border-white/10 pt-5 text-sm leading-relaxed text-paper/70">
+                  Choose at least one option to see your live estimate — or message us directly and
+                  we&apos;ll help you pick.
                 </p>
               )}
 
               <label
                 htmlFor="quote-addon-care"
-                className={`mt-5 flex min-h-[56px] items-start gap-3 rounded-xl border border-white/15 p-3 transition-colors ${
+                className={`mt-5 flex min-h-[56px] items-start gap-3 rounded-xl border p-3 transition-colors ${
                   websiteSelected
-                    ? 'cursor-pointer hover:bg-white/[0.06]'
-                    : 'cursor-not-allowed opacity-50'
+                    ? 'cursor-pointer border-white/15 hover:bg-white/[0.06]'
+                    : 'cursor-not-allowed border-white/10 bg-white/[0.02]'
                 }`}
               >
                 <input
@@ -319,14 +498,22 @@ export default function QuoteEstimator({ preset }) {
                   onChange={(event) =>
                     setAddons((prev) => ({ ...prev, care: event.target.checked }))
                   }
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-ochre-300"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-ochre-300 disabled:opacity-50"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-start justify-between gap-3">
-                    <span className="text-sm font-semibold leading-snug text-paper">
+                    <span
+                      className={`text-sm font-semibold leading-snug ${
+                        websiteSelected ? 'text-paper' : 'text-paper/70'
+                      }`}
+                    >
                       Add Website Care &amp; Domain Retainer
                     </span>
-                    <span className="shrink-0 font-mono text-[13px] font-semibold tabular-nums text-ochre-200">
+                    <span
+                      className={`shrink-0 font-mono text-[13px] font-semibold tabular-nums ${
+                        websiteSelected ? 'text-ochre-200' : 'text-paper/50'
+                      }`}
+                    >
                       {formatINR(1499)}/mo
                     </span>
                   </span>
@@ -386,13 +573,40 @@ export default function QuoteEstimator({ preset }) {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
-              <p className="mt-3 text-[11px] leading-relaxed text-paper/70">
+              <p className="mt-3 text-xs leading-relaxed text-paper/70">
                 Estimates use starting rates in INR. We confirm final scope, timeline and payment
                 terms on WhatsApp before work starts.
+              </p>
+
+              <p className="sr-only" role="status" aria-live="polite">
+                {liveTotalText}
               </p>
             </div>
           </div>
         </div>
+
+        {hasItems && (
+          <div className="quote-bar-in sticky bottom-3 z-30 mt-5 rounded-2xl border border-hairline bg-white p-3 shadow-frame lg:hidden">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-muted">{headlineLabel}</p>
+                <p className="font-mono text-lg font-bold leading-tight tabular-nums text-ink">
+                  {formatINR(headlineAmount)}
+                  {headlineSuffix && (
+                    <span className="ml-0.5 text-xs font-semibold text-muted">/mo</span>
+                  )}
+                </p>
+              </div>
+              <a
+                href="#quote-summary"
+                className="btn-press inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-forest-700 px-4 text-sm font-semibold text-white hover:bg-forest-800"
+              >
+                <span>Review estimate</span>
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

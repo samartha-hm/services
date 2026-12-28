@@ -24,16 +24,18 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--nav-h) + 18px);
+    scroll-padding-top: calc(var(--nav-h) + 20px);
     background-color: var(--paper);
     color: var(--ink);
+    scrollbar-color: #b8b1a3 var(--paper);
   }
 
   body {
     background-color: var(--paper);
     color: var(--ink);
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Onest', system-ui, -apple-system, sans-serif;
     line-height: 1.6;
+    caret-color: var(--accent);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -41,8 +43,12 @@
   h1,
   h2,
   h3 {
-    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Bricolage Grotesque', 'Onest', system-ui, sans-serif;
     text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -53,6 +59,17 @@
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+
+  /* Ochre focus ring and selection on dark forest surfaces */
+  .surface-dark:where(a, button, input, textarea, select, [tabindex]):focus-visible,
+  .surface-dark :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline-color: #f0d49e;
+  }
+
+  .surface-dark ::selection {
+    background-color: rgba(233, 186, 102, 0.35);
+    color: #ffffff;
   }
 
   input:user-invalid,
@@ -146,25 +163,70 @@
   }
 }
 
-/* Scroll-triggered reveal for the work showcase only */
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 760ms var(--ease-out) var(--reveal-delay, 0ms),
-    transform 760ms var(--ease-out) var(--reveal-delay, 0ms);
+/* Navigation menu disclosure */
+.menu-in {
+  animation: menu-in 220ms var(--ease-out) both;
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Service tab panel and occasion accordion content */
+.panel-in {
+  animation: panel-in 280ms var(--ease-out) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.accordion-in {
+  animation: accordion-in 260ms var(--ease-out) both;
+}
+
+@keyframes accordion-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile running-total bar */
+.quote-bar-in {
+  animation: quote-bar-in 260ms var(--ease-out) both;
+}
+
+@keyframes quote-bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Quote estimator */
-.sticky-under-nav {
-  top: var(--nav-h);
-}
-
 .quote-option {
   transition:
     border-color 160ms ease,
@@ -210,6 +272,28 @@
   background-color: #ffffff;
 }
 
+/* A checked "skip" stays quiet so the default state never reads as a pick */
+.quote-option.is-skip:has(input:checked) {
+  border-color: var(--border);
+  background-color: rgba(247, 245, 239, 0.6);
+  box-shadow: none;
+}
+
+.quote-option.is-skip:has(input:checked) .option-indicator {
+  border-color: #b7b0a3;
+  background-color: transparent;
+}
+
+.quote-option.is-skip:has(input:checked) .option-indicator::after {
+  width: 6px;
+  height: 6px;
+  background-color: #948d7f;
+}
+
+.quote-option.is-skip:hover {
+  border-color: var(--border-strong);
+}
+
 .total-pop {
   animation: total-pop 220ms var(--ease-out);
 }
@@ -237,11 +321,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
   }
 
   .quote-option:active {

@@ -55,7 +55,7 @@ Each service is a new chapter in the same story, created **under one roof**.
 ## Visual identity
 
 - **Palette:** warm paper `#F7F5EF`, stone band `#EDE8DE`, ink `#161713`, forest green `#15452C`, ochre accent `#E9BA66`.
-- **Typography:** Bricolage Grotesque (display), Plus Jakarta Sans (body), JetBrains Mono (prices/numbers).
+- **Typography:** Bricolage Grotesque (display), Onest (body), JetBrains Mono (prices/numbers).
 - **Monogram:** the letter **S** in cream on a forest-green rounded tile, with a single ochre dot — the first mark of the next creation, the seed of a new chapter.
 - **Voice:** clear, warm, practical, confident; short sentences; no hype or invented social proof.
 

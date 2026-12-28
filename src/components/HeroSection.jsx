@@ -2,7 +2,6 @@ import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { PORTFOLIO_ITEMS } from '../data/portfolio';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { buildWhatsAppUrl, formatINR } from '../utils/links';
-import BrowserMockup from './BrowserMockup';
 import PhoneMockup from './PhoneMockup';
 
 export default function HeroSection() {
@@ -14,66 +13,57 @@ export default function HeroSection() {
 
   return (
     <section id="top" className="relative overflow-hidden border-b border-hairline">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-24 lg:pt-20">
-        <div className="min-w-0 lg:col-span-6">
-          <p
-            className="hero-fade inline-flex items-center gap-2 text-sm font-medium text-forest-700"
-            style={{ animationDelay: '40ms' }}
-          >
-            <span className="inline-flex h-2 w-2 rounded-full bg-forest-700" aria-hidden="true" />
-            Websites, social media, design &amp; video under one roof
-          </p>
-
-          <h1 className="mt-5 font-display text-[2.65rem] font-bold leading-[0.99] tracking-[-0.035em] text-ink sm:text-6xl lg:text-[4rem] xl:text-[4.35rem]">
-            <span className="block overflow-hidden pb-0.5">
-              <span className="hero-rise block" style={{ animationDelay: '80ms' }}>
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 px-5 pb-16 pt-9 sm:px-6 sm:pb-20 sm:pt-14 lg:grid-cols-12 lg:gap-x-10 lg:pb-24 lg:pt-20">
+        <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1">
+          <h1 className="font-display text-[2.1rem] font-bold leading-[1.02] tracking-[-0.035em] text-ink min-[390px]:text-[2.3rem] sm:text-5xl lg:text-[3.3rem] xl:text-[3.85rem]">
+            <span className="block overflow-hidden pb-1">
+              <span className="hero-rise block" style={{ animationDelay: '40ms' }}>
                 Everything digital
               </span>
             </span>
-            <span className="block overflow-hidden pb-0.5">
-              <span className="hero-rise block" style={{ animationDelay: '170ms' }}>
+            <span className="block overflow-hidden pb-1">
+              <span className="hero-rise block" style={{ animationDelay: '120ms' }}>
                 your business needs
               </span>
             </span>
-            <span className="block overflow-hidden pb-0.5">
-              <span className="hero-rise block" style={{ animationDelay: '260ms' }}>
+            <span className="block overflow-hidden pb-1">
+              <span className="hero-rise block" style={{ animationDelay: '200ms' }}>
                 to grow.
               </span>
             </span>
           </h1>
 
           <p
-            className="hero-fade mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
-            style={{ animationDelay: '360ms' }}
+            className="hero-fade mt-5 max-w-[54ch] text-base leading-relaxed text-muted sm:mt-6 sm:text-lg"
+            style={{ animationDelay: '320ms' }}
           >
             {SITE_CONFIG.studioName} builds the website, runs the social media, designs the
             graphics, and edits the videos that turn attention into real enquiries — without
             juggling four freelancers.
           </p>
+        </div>
 
-          <div
-            className="hero-fade mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-            style={{ animationDelay: '450ms' }}
-          >
+        <div
+          className="hero-fade mt-7 min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2"
+          style={{ animationDelay: '410ms' }}
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#quote"
-              className="btn-press inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-6 text-sm font-semibold text-white hover:bg-forest-800 sm:w-auto"
+              className="btn-press inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-6 text-sm font-semibold text-white hover:bg-forest-800 sm:w-auto sm:flex-1 lg:flex-none"
             >
               <span>Build your quote</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href="#work"
-              className="btn-press inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-[#C9C2B5] bg-white px-6 text-sm font-semibold text-ink hover:bg-stoneband sm:w-auto"
+              className="btn-press inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-[#C9C2B5] bg-white px-6 text-sm font-semibold text-ink hover:bg-stoneband sm:w-auto sm:flex-1 lg:flex-none"
             >
               <span>See live work</span>
             </a>
           </div>
 
-          <p
-            className="hero-fade mt-3 text-sm text-muted"
-            style={{ animationDelay: '510ms' }}
-          >
+          <p className="mt-3 text-sm text-muted">
             Prefer to talk first?{' '}
             <a
               href={whatsappHref}
@@ -85,71 +75,84 @@ export default function HeroSection() {
               <span>WhatsApp {SITE_CONFIG.whatsappDisplay}</span>
             </a>
           </p>
+        </div>
 
-          <dl
-            className="hero-fade mt-9 grid grid-cols-1 gap-4 border-t border-hairline pt-6 min-[420px]:grid-cols-3"
-            style={{ animationDelay: '590ms' }}
-          >
+        <div className="hero-frame relative mt-10 min-w-0 lg:col-span-5 lg:col-start-8 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:self-center">
+          <div className="relative mx-auto w-full max-w-[350px] sm:max-w-[400px]">
+            <div
+              className="absolute inset-x-2 bottom-16 top-6 -rotate-2 rounded-[2.4rem] bg-ochre-100 sm:inset-x-8"
+              aria-hidden="true"
+            />
+
+            <div className="relative flex justify-center px-6 pb-4 pt-3 sm:px-8">
+              <a
+                href={featuredWork.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open the live website for ${featuredWork.title}`}
+                className="group relative block w-[214px] rounded-[26px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-700 sm:w-[238px]"
+              >
+                <PhoneMockup
+                  project={featuredWork}
+                  priority
+                  className="transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
+                />
+              </a>
+            </div>
+
+            <p
+              className="hero-fade absolute right-0 top-7 z-10 inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-3 py-2 text-xs font-semibold text-ink shadow-card sm:right-2 sm:top-9 sm:px-3.5"
+              style={{ animationDelay: '800ms' }}
+            >
+              <span className="inline-flex h-2 w-2 rounded-full bg-forest-600" aria-hidden="true" />
+              <span>Live · {featuredWork.title}</span>
+            </p>
+
+            <a
+              href={featuredWork.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative mt-1 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 text-sm font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800"
+            >
+              <span>Open live site: {featuredWork.title}, Bengaluru</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div
+          className="hero-fade mt-8 min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-3 lg:mt-9 lg:self-end"
+          style={{ animationDelay: '500ms' }}
+        >
+          <dl className="grid grid-cols-3 gap-x-4 border-t border-hairline pt-5">
             <div>
-              <dt className="text-xs font-medium text-muted">Websites from</dt>
-              <dd className="mt-1 font-mono text-base font-semibold tabular-nums text-ink">
+              <dt className="text-xs font-medium leading-snug text-muted">
+                Websites from
+              </dt>
+              <dd className="mt-1 font-mono text-[15px] font-semibold tabular-nums text-ink sm:text-base">
                 {formatINR(7999)}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-muted">Reels from</dt>
-              <dd className="mt-1 font-mono text-base font-semibold tabular-nums text-ink">
+              <dt className="text-xs font-medium leading-snug text-muted">
+                Reels from
+              </dt>
+              <dd className="mt-1 font-mono text-[15px] font-semibold tabular-nums text-ink sm:text-base">
                 {formatINR(899)}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-muted">Working hours</dt>
-              <dd className="mt-1 text-sm font-semibold text-ink">Mon–Sat · 10 AM–8 PM IST</dd>
+              <dt className="text-xs font-medium leading-snug text-muted">
+                Invites from
+              </dt>
+              <dd className="mt-1 font-mono text-[15px] font-semibold tabular-nums text-ink sm:text-base">
+                {formatINR(799)}
+              </dd>
             </div>
           </dl>
-        </div>
-
-        <div className="hero-frame min-w-0 lg:col-span-6">
-          <div className="relative mx-auto max-w-[600px] lg:max-w-none">
-            <div
-              className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.25rem] bg-forest-50/80"
-              aria-hidden="true"
-            />
-
-            <a
-              href={featuredWork.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open the live website for ${featuredWork.title}`}
-              className="group block rounded-[22px] shadow-frame transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-700"
-            >
-              <div className="rounded-[22px] bg-white p-2">
-                <BrowserMockup project={featuredWork} priority />
-              </div>
-            </a>
-
-            <div className="hero-phone absolute -bottom-8 -left-4 hidden w-[124px] sm:block lg:w-[142px]">
-              <PhoneMockup project={featuredWork} />
-            </div>
-
-            <div
-              className="hero-fade absolute -bottom-5 right-3 hidden items-center gap-2 rounded-full border border-hairline bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-card md:inline-flex"
-              style={{ animationDelay: '760ms' }}
-            >
-              <span className="inline-flex h-2 w-2 rounded-full bg-forest-600" aria-hidden="true" />
-              <span>Pradya Cafe House — live in Bengaluru</span>
-            </div>
-
-            <a
-              href={featuredWork.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-forest-700 underline underline-offset-4 hover:text-forest-800 md:hidden"
-            >
-              <span>Live website: {featuredWork.title}, Bengaluru</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
+          <p className="mt-4 text-xs leading-relaxed text-muted">
+            Mon–Sat · 10 AM–8 PM IST · Pan-India &amp; remote
+          </p>
         </div>
       </div>
     </section>

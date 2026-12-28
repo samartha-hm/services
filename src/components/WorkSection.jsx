@@ -4,7 +4,6 @@ import { SITE_CONFIG } from '../data/siteConfig';
 import { buildWhatsAppUrl } from '../utils/links';
 import BrowserMockup from './BrowserMockup';
 import PhoneMockup from './PhoneMockup';
-import Reveal from './Reveal';
 
 export default function WorkSection({ onAddToQuote }) {
   const work = PORTFOLIO_ITEMS[0];
@@ -14,15 +13,11 @@ export default function WorkSection({ onAddToQuote }) {
   );
 
   return (
-    <section id="work" className="bg-forest-900 text-paper">
+    <section id="work" className="surface-dark scroll-mt-20 bg-forest-900 text-paper">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-sm font-medium text-ochre-300">
-              <span className="inline-flex h-2 w-2 rounded-full bg-ochre-300" aria-hidden="true" />
-              Live project · {work.clientType}
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.04] tracking-tight text-paper sm:text-4xl lg:text-[2.85rem]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="min-w-0 lg:col-span-8">
+            <h2 className="max-w-3xl font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-paper sm:text-4xl lg:text-[2.85rem]">
               A cafe website that takes orders straight to WhatsApp.
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/70">
@@ -30,21 +25,20 @@ export default function WorkSection({ onAddToQuote }) {
             </p>
           </div>
 
-          <a
-            href={work.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-press inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-ochre-300 px-5 text-sm font-semibold text-forest-950 hover:bg-ochre-200 sm:w-auto"
-          >
-            <span>{work.ctaLabel}</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </Reveal>
+          <div className="min-w-0 lg:col-span-4 lg:flex lg:justify-end">
+            <a
+              href={work.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-press inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-ochre-300 px-5 text-sm font-semibold text-forest-950 hover:bg-ochre-200 sm:w-auto"
+            >
+              <span>{work.ctaLabel}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
 
-        <Reveal
-          className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center"
-          delay={90}
-        >
+        <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
           <div className="min-w-0 lg:col-span-9">
             <a
               href={work.liveUrl}
@@ -62,16 +56,18 @@ export default function WorkSection({ onAddToQuote }) {
               <PhoneMockup project={work} />
             </div>
           </div>
-        </Reveal>
+        </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 border-t border-white/10 pt-10 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="min-w-0 lg:col-span-7">
             <h3 className="font-display text-2xl font-bold tracking-tight text-paper">
               {work.title}
             </h3>
             <p className="mt-1 text-sm font-medium text-ochre-300">{work.clientType}</p>
 
-            <p className="mt-4 text-base leading-relaxed text-paper/75">{work.summary}</p>
+            <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-paper/75">
+              {work.summary}
+            </p>
 
             <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
               {work.highlights.map((item) => (
@@ -94,46 +90,42 @@ export default function WorkSection({ onAddToQuote }) {
             </ul>
           </div>
 
-          <div className="min-w-0 lg:col-span-5">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
-              <h3 className="font-display text-xl font-bold tracking-tight text-paper">
-                What a visitor can do
-              </h3>
+          <div className="min-w-0 border-t border-white/10 pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <h3 className="font-display text-xl font-bold tracking-tight text-paper">
+              What a visitor can do
+            </h3>
 
-              <ol className="mt-5 space-y-4">
-                {work.steps.map((step, index) => (
-                  <li key={step.title} className="flex gap-3">
-                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ochre-300 font-mono text-xs font-bold text-forest-950">
-                      {index + 1}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-paper">{step.title}</p>
-                      <p className="mt-0.5 text-sm leading-relaxed text-paper/65">
-                        {step.detail}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+            <ol className="mt-5 space-y-4">
+              {work.steps.map((step, index) => (
+                <li key={step.title} className="flex gap-3">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ochre-300 font-mono text-xs font-bold text-forest-950">
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-paper">{step.title}</p>
+                    <p className="mt-0.5 text-sm leading-relaxed text-paper/65">{step.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
 
-              <div className="mt-6 flex flex-col gap-2.5 border-t border-white/10 pt-5 sm:flex-row">
-                <a
-                  href={work.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-press inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-sm font-semibold text-forest-900 hover:bg-paper sm:w-auto sm:flex-1"
-                >
-                  <span>Visit live site</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="#quote"
-                  onClick={() => onAddToQuote?.('web', 'web-order')}
-                  className="btn-press inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-paper hover:bg-white/10 sm:w-auto sm:flex-1"
-                >
-                  Build something like this
-                </a>
-              </div>
+            <div className="mt-6 flex flex-col gap-2.5 border-t border-white/10 pt-5">
+              <a
+                href={work.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press inline-flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-sm font-semibold text-forest-900 hover:bg-paper"
+              >
+                <span>Visit live site</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="#quote"
+                onClick={() => onAddToQuote?.('web', 'web-order')}
+                className="btn-press inline-flex min-h-[46px] w-full items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-paper hover:bg-white/10"
+              >
+                Build something like this
+              </a>
             </div>
           </div>
         </div>

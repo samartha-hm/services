@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import {
   ArrowUpRight,
   CalendarDays,
   Check,
+  ChevronDown,
   Clapperboard,
   Film,
   Globe,
@@ -15,7 +17,6 @@ import {
 import { OCCASION_EXTRAS, OCCASION_SERVICES } from '../data/occasions';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { buildWhatsAppUrl, formatINR } from '../utils/links';
-import Reveal from './Reveal';
 
 const ICONS = {
   heart: Heart,
@@ -32,7 +33,7 @@ function OccasionPreview() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto h-[290px] w-full max-w-[350px] select-none sm:h-[320px] sm:max-w-[410px]"
+      className="relative mx-auto h-[290px] w-full max-w-[410px] select-none sm:h-[320px]"
     >
       <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ochre-100 sm:h-72 sm:w-72" />
 
@@ -104,6 +105,8 @@ function OccasionPreview() {
 }
 
 export default function OccasionsSection() {
+  const [openId, setOpenId] = useState(OCCASION_SERVICES[0].id);
+
   const whatsappHref = buildWhatsAppUrl(
     SITE_CONFIG.whatsappNumberRaw,
     `Hi ${SITE_CONFIG.studioName}! I'm planning a wedding / event and would like to discuss digital invites, a video invitation or an event website.`
@@ -112,13 +115,9 @@ export default function OccasionsSection() {
   return (
     <section id="occasions" className="scroll-mt-20 border-b border-hairline bg-ochre-50">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="min-w-0 lg:col-span-7">
-            <p className="inline-flex items-center gap-2 text-sm font-medium text-forest-700">
-              <span className="inline-flex h-2 w-2 rounded-full bg-forest-700" aria-hidden="true" />
-              Occasions &amp; events · Custom quoted
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.04] tracking-tight text-ink sm:text-4xl lg:text-[2.85rem]">
+            <h2 className="font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.7rem]">
               Wedding cards, video invites{' '}
               <span className="text-forest-700">&amp; event pages.</span>
             </h2>
@@ -154,98 +153,157 @@ export default function OccasionsSection() {
             </p>
           </div>
 
-          <div className="min-w-0 lg:col-span-5">
+          <div className="hidden min-w-0 lg:col-span-5 lg:block">
             <OccasionPreview />
           </div>
-        </Reveal>
+        </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 overflow-hidden rounded-2xl border border-hairline bg-white shadow-card">
           {OCCASION_SERVICES.map((service, index) => {
             const Icon = ICONS[service.icon] ?? Sparkles;
+            const isOpen = openId === service.id;
             const href = buildWhatsAppUrl(
               SITE_CONFIG.whatsappNumberRaw,
               service.enquiryMessage
             );
+            const panelId = `occasion-panel-${service.id}`;
+            const triggerId = `occasion-trigger-${service.id}`;
 
             return (
-              <Reveal
-                key={service.id}
-                className="h-full min-w-0"
-                delay={(index % 4) * 65}
-              >
-                <article className="flex h-full min-w-0 flex-col rounded-2xl border border-hairline bg-white p-5 shadow-card">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest-50 text-forest-700">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    {service.tag && (
-                      <span className="shrink-0 rounded-full bg-ochre-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-forest-900">
-                        {service.tag}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="mt-4 font-display text-lg font-bold leading-tight tracking-tight text-ink">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{service.summary}</p>
-
-                  <ul className="mt-4 space-y-2 border-t border-hairline pt-4">
-                    {service.bullets.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-[13px] leading-snug text-ink"
-                      >
-                        <Check
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest-700"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-auto flex items-end justify-between gap-3 border-t border-hairline pt-4">
-                    <div className="min-w-0">
-                      <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted">
-                        Starting at
-                      </span>
-                      <span className="mt-0.5 block font-mono text-lg font-bold leading-none tabular-nums text-ink">
-                        {formatINR(service.startingPrice)}
-                        {service.priceSuffix}
-                      </span>
-                    </div>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] shrink-0 items-center gap-1 text-sm font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800"
+              <div key={service.id} className={index > 0 ? 'border-t border-hairline' : ''}>
+                <h3>
+                  <button
+                    id={triggerId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenId(isOpen ? null : service.id)}
+                    className={`group flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left transition-colors sm:gap-4 sm:px-6 sm:py-4 ${
+                      isOpen ? 'bg-[#FCF9F2]' : 'bg-white hover:bg-[#FCF9F2]/70'
+                    }`}
+                  >
+                    <span
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                        isOpen
+                          ? 'bg-forest-700 text-paper'
+                          : 'bg-forest-50 text-forest-700'
+                      }`}
+                      aria-hidden="true"
                     >
-                      <span>Ask on WhatsApp</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                      <Icon className="h-[18px] w-[18px]" />
+                    </span>
+
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span className="font-display text-base font-bold leading-tight tracking-tight text-ink sm:text-lg">
+                          {service.title}
+                        </span>
+                        {service.tag && (
+                          <span className="hidden rounded-full bg-ochre-100 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-forest-900 sm:inline-flex">
+                            {service.tag}
+                          </span>
+                        )}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-muted sm:hidden">
+                        <span className="font-mono font-semibold tabular-nums text-ink">
+                          From {formatINR(service.startingPrice)}
+                        </span>
+                        {service.tag ? ` · ${service.tag}` : ''}
+                      </span>
+                    </span>
+
+                    <span className="hidden shrink-0 text-right sm:block">
+                      <span className="block text-[11px] font-medium uppercase tracking-wider text-muted">
+                        From
+                      </span>
+                      <span className="block font-mono text-sm font-bold tabular-nums text-ink">
+                        {formatINR(service.startingPrice)}
+                      </span>
+                    </span>
+
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-forest-700' : 'text-muted'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </h3>
+
+                {isOpen && (
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    className="accordion-in border-t border-hairline bg-[#FCF9F2] px-4 pb-5 pt-4 sm:px-6 sm:pb-6 sm:pt-5"
+                  >
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-12 sm:gap-6">
+                      <div className="min-w-0 sm:col-span-7">
+                        <p className="max-w-[60ch] text-sm leading-relaxed text-ink/85 sm:text-[15px]">
+                          {service.summary}
+                        </p>
+                        <ul className="mt-4 space-y-2.5">
+                          {service.bullets.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2.5 text-sm leading-snug text-ink"
+                            >
+                              <Check
+                                className="mt-0.5 h-4 w-4 shrink-0 text-forest-700"
+                                aria-hidden="true"
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="flex min-w-0 flex-col justify-between gap-4 border-t border-ochre-300/60 pt-4 sm:col-span-5 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+                        <div>
+                          <p className="text-xs font-medium text-muted">Starting at</p>
+                          <p className="mt-0.5 font-mono text-2xl font-bold tabular-nums tracking-tight text-ink">
+                            {formatINR(service.startingPrice)}
+                          </p>
+                          <p className="mt-2 text-xs leading-relaxed text-muted">
+                            Custom quoted — share your date, language and references for a
+                            confirmed scope and timeline.
+                          </p>
+                        </div>
+
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-press inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-4 text-sm font-semibold text-white hover:bg-forest-800"
+                        >
+                          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                          <span>Ask on WhatsApp</span>
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </div>
                   </div>
-                </article>
-              </Reveal>
+                )}
+              </div>
             );
           })}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-hairline bg-white/70 p-5 sm:p-6">
-          <h3 className="font-display text-lg font-bold tracking-tight text-ink">
+        <div className="mt-8 border-t border-ochre-300/60 pt-6">
+          <h3 className="font-display text-xl font-bold tracking-tight text-ink">
             More we can make on request
           </h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {OCCASION_EXTRAS.map((item) => (
               <li
                 key={item}
-                className="rounded-full border border-ochre-300/70 bg-paper px-3 py-1.5 text-xs font-medium text-ink"
+                className="rounded-full border border-ochre-300/70 bg-white/70 px-3 py-1.5 text-xs font-medium text-ink"
               >
                 {item}
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs leading-relaxed text-muted">
+          <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted">
             Have a different idea? Tell us the occasion, the deadline and the look you like — if it
             can be designed, edited or built, we&apos;ll tell you honestly and quote it clearly.
           </p>

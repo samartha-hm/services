@@ -1,4 +1,4 @@
-export default function PhoneMockup({ project, className = '' }) {
+export default function PhoneMockup({ project, className = '', priority = false }) {
   return (
     <div
       className={`overflow-hidden rounded-[26px] border-[5px] border-ink bg-ink shadow-light ring-1 ring-white/15 ${className}`}
@@ -9,7 +9,8 @@ export default function PhoneMockup({ project, className = '' }) {
           alt={project.mobileAlt}
           width={390}
           height={844}
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           className="block aspect-[390/844] w-full object-cover object-top"
         />

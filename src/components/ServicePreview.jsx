@@ -4,12 +4,14 @@ import { Heart, MessageCircle, Play } from 'lucide-react';
  * Small decorative previews that show what each service delivers.
  * Purely visual: hidden from assistive tech.
  */
-export default function ServicePreview({ kind }) {
+export default function ServicePreview({ kind, large = false }) {
+  const heightClass = large ? 'h-44 sm:h-56' : 'h-36 sm:h-40';
+
   if (kind === 'web') {
     return (
       <div
         aria-hidden="true"
-        className="relative h-36 overflow-hidden rounded-xl border border-black/5 bg-[#E1ECE2] sm:h-40"
+        className={`relative overflow-hidden rounded-xl border border-black/5 bg-[#E1ECE2] ${heightClass}`}
       >
         <div className="absolute -right-8 -top-10 h-28 w-28 rounded-full bg-forest-200/70" />
         <div className="absolute -bottom-12 left-6 h-28 w-28 rounded-full bg-ochre-100" />
@@ -47,7 +49,7 @@ export default function ServicePreview({ kind }) {
     return (
       <div
         aria-hidden="true"
-        className="relative h-36 overflow-hidden rounded-xl border border-black/5 bg-[#F3E5CE] p-4 sm:h-40"
+        className={`relative overflow-hidden rounded-xl border border-black/5 bg-[#F3E5CE] p-4 ${heightClass}`}
       >
         <div className="grid h-full grid-cols-3 grid-rows-2 gap-2">
           <div className="flex flex-col justify-between rounded-lg bg-white p-2 shadow-sm">
@@ -110,7 +112,7 @@ export default function ServicePreview({ kind }) {
     return (
       <div
         aria-hidden="true"
-        className="relative h-36 overflow-hidden rounded-xl border border-black/5 bg-[#EAE4D8] sm:h-40"
+        className={`relative overflow-hidden rounded-xl border border-black/5 bg-[#EAE4D8] ${heightClass}`}
       >
         <div className="absolute left-1/2 top-1/2 flex h-[88%] w-[34%] -translate-x-[92%] -translate-y-1/2 -rotate-6 items-start justify-between rounded-lg bg-forest-700 p-3 shadow-md">
           <span className="font-display text-3xl font-bold leading-none text-paper">Aa</span>
@@ -144,7 +146,7 @@ export default function ServicePreview({ kind }) {
   return (
     <div
       aria-hidden="true"
-      className="relative h-36 overflow-hidden rounded-xl border border-black/5 bg-[#0F2419] p-4 sm:h-40"
+      className={`relative overflow-hidden rounded-xl border border-black/5 bg-[#0F2419] p-4 ${heightClass}`}
     >
       <div className="flex h-full items-center gap-4">
         <div className="relative aspect-[9/16] h-full shrink-0 overflow-hidden rounded-lg border border-white/15 bg-gradient-to-b from-ochre-300 via-ochre-500 to-forest-700">

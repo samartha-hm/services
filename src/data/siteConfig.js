@@ -35,6 +35,11 @@ export const SITE_CONFIG = {
     },
   ],
 
-  termsSummary:
-    'Websites & brand kits: 50% advance to start, 50% on preview approval · Monthly plans billed upfront · 2 revision rounds on packages (1 round on single sub-₹1,000 items) · Timelines start once raw clips/photos & details arrive · Domain fees, custom backends, ad spend & on-site shoots billed separately.',
+  terms: [
+    'Websites & brand kits: 50% advance to start, 50% on preview approval.',
+    'Monthly plans billed upfront.',
+    '2 revision rounds on packages (1 round on single sub-₹1,000 items).',
+    'Timelines start once raw clips, photos & details arrive.',
+    'Domain fees, custom backends, ad spend & on-site shoots billed separately.',
+  ],
 };

@@ -15,7 +15,7 @@ Clean, calm **Light Editorial Services Showcase** for prospective clients (cafes
 - **Email:** `samarth.h.m.gadikal@gmail.com`
 - **Availability:** `Mon – Sat, 10:00 AM – 8:00 PM IST · Pan-India & Remote`
 - **Live Portfolio Proof #1:** **Pradya Cafe House** — [https://simply1git.github.io/pradya-cafe-house/](https://simply1git.github.io/pradya-cafe-house/) *(Yelahanka New Town, Bengaluru)*
-- **Visual Direction:** Work-led Warm Editorial (`#F7F5EF` warm paper, `#EDE8DE` stone bands, `#161713` ink, `#15452C` forest green, `#E9BA66` ochre accent, `Bricolage Grotesque` display + `Plus Jakarta Sans` body + tabular `JetBrains Mono`, live Pradya case study, light quote estimator).
+- **Visual Direction:** Work-led Warm Editorial (`#F7F5EF` warm paper, `#EDE8DE` stone bands, `#161713` ink, `#15452C` forest green, `#E9BA66` ochre accent, `Bricolage Grotesque` display + `Onest` body + tabular `JetBrains Mono`, live Pradya case study, light quote estimator).
 - **Original Flyer Reference:** `reference-data/original-flyer.jpg`
 
 ---
