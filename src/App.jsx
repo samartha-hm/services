@@ -8,6 +8,7 @@ import QuoteEstimator from './components/QuoteEstimator';
 import PricingSection from './components/PricingSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import PriceFlexRail from './components/PriceFlexRail';
 
 export default function App() {
   const [quotePreset, setQuotePreset] = useState(null);
@@ -29,6 +30,7 @@ export default function App() {
         <ContactSection />
       </main>
       <Footer />
+      <PriceFlexRail />
     </div>
   );
 }

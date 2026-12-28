@@ -590,8 +590,9 @@ export default function QuoteEstimator({ preset }) {
               </a>
 
               <p className="mt-3 text-xs leading-relaxed text-paper/70">
-                Estimates use starting rates in INR. We confirm final scope, timeline and payment
-                terms on WhatsApp before work starts.
+                These are starting rates in INR — a starting point, not a final verdict. We can
+                tune the scope to your budget and confirm everything in writing on WhatsApp before
+                work starts.
               </p>
 
               <p className="sr-only" role="status" aria-live="polite">

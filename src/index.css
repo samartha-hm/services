@@ -210,6 +210,22 @@
   }
 }
 
+/* Side pricing note rail + panel */
+.price-note-in {
+  animation: price-note-in 240ms var(--ease-out) both;
+}
+
+@keyframes price-note-in {
+  from {
+    opacity: 0;
+    transform: translate(12px, -50%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
 /* Mobile running-total bar */
 .quote-bar-in {
   animation: quote-bar-in 260ms var(--ease-out) both;

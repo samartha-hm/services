@@ -5,6 +5,8 @@ import { FULL_RATE_GROUPS } from '../data/services';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { buildWhatsAppUrl, formatINR } from '../utils/links';
 
+import PriceFlexTicket from './PriceFlexTicket';
+
 const PACKAGE_INCLUDES = [
   'Clear scope & timeline before starting',
   '2 structured revision rounds',
@@ -39,6 +41,8 @@ export default function PricingSection() {
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
+
+        <PriceFlexTicket />
 
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {BUNDLES.map((bundle) => {
