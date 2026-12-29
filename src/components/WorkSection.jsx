@@ -14,7 +14,7 @@ export default function WorkSection({ onAddToQuote }) {
   );
 
   return (
-    <section id="work" className="surface-dark scroll-mt-20 bg-forest-900 text-paper">
+    <section id="work" className="surface-dark bg-forest-900 text-paper">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="min-w-0 lg:col-span-8">

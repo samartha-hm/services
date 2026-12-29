@@ -150,7 +150,7 @@ export const FULL_RATE_GROUPS = [
       { name: 'Single Reel / YouTube Short', detail: 'Up to 60s · captions, SFX & polish', price: '₹899' },
       { name: 'Performance Ad Creative Cut', detail: '15–30s + 2 alternate opening hooks', price: '₹1,799' },
       { name: 'Long-Form YouTube Video', detail: 'Up to 15 mins final cut + 1 free thumbnail (₹599 value)', price: '₹2,999' },
-      { name: 'Monthly Reels Pack (10 Reels)', detail: 'Save ₹1,491 vs single · Consistent pacing', price: '₹7,499' },
+      { name: 'Monthly Reels Pack (10 Reels)', detail: 'Save ₹1,491 vs single · Consistent pacing', price: '₹7,499/mo' },
       { name: 'Monthly YouTube Pack (4 Videos/mo)', detail: '4 edits + 4 free thumbnails · Save ₹997 on video rate', price: '₹10,999/mo' },
     ],
   },

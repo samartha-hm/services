@@ -57,7 +57,7 @@
 | **Single Reel / YouTube Short** | **₹899** | Up to 60s from your raw clips · kinetic captions, SFX & color polish. |
 | **Performance Ad Creative Cut** | **₹1,799** | 15–30s + **2 alternate opening hooks** for split testing. |
 | **Long-Form YouTube Video** | **₹2,999** | Up to 15 mins final cut + **1 free thumbnail (₹599 value)**. |
-| **Monthly Reels Pack (10 Reels)** | **₹7,499** | Save ₹1,491 vs single · consistent pacing & captions. |
+| **Monthly Reels Pack (10 Reels)** | **₹7,499 / mo** | Save ₹1,491 vs single · consistent pacing & captions. |
 | **Monthly YouTube Pack (4 Videos/mo)** | **₹10,999 / mo** | 4 edits + 4 free thumbnails · Save ₹997 on video rate. |
 
 ---
@@ -122,7 +122,7 @@
 ### B. Creator / Coach / YouTube Channel Pitch (Reels & Thumbnails)
 > Hi [Name]! Been following your content on [Instagram/YouTube] — really solid topics.  
 > If you want to save editing hours while keeping hooks, captions, and thumbnails sharp, we offer:
-> - Single Reel / Short: ₹899 (or 10-Reel Pack: ₹7,499)
+> - Single Reel / Short: ₹899 (or 10-Reel Pack: ₹7,499/mo)
 > - Long-Form YouTube Edit (up to 15 min) + Free Thumbnail: ₹2,999 (4/mo pack: ₹10,999/mo)
 > - Single Thumbnail / Poster: ₹599 (Pack of 5: ₹2,499)
 >

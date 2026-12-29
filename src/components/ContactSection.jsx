@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock, Mail, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Clock, Mail, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { buildWhatsAppUrl } from '../utils/links';
 
@@ -24,7 +24,7 @@ export default function ContactSection() {
   );
 
   return (
-    <section id="contact" className="surface-dark scroll-mt-20 bg-forest-900 text-paper">
+    <section id="contact" className="surface-dark bg-forest-900 text-paper">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-8">
           <div className="min-w-0 lg:col-span-5 lg:col-start-1 lg:row-start-1">
@@ -143,7 +143,7 @@ export default function ContactSection() {
               className="mt-7 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-ochre-300 underline underline-offset-4 transition-colors hover:text-ochre-200"
             >
               <span>Want a number first? Build a quick estimate</span>
-              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <ArrowUp className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </div>

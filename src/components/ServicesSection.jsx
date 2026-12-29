@@ -39,7 +39,7 @@ export default function ServicesSection({ onAddToQuote }) {
   };
 
   return (
-    <section id="services" className="scroll-mt-20 border-b border-hairline bg-paper">
+    <section id="services" className="border-b border-hairline bg-paper">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">

@@ -12,7 +12,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 border-b border-hairline bg-forest-50"
+      className="border-b border-hairline bg-forest-50"
     >
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">

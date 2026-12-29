@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { BUNDLES } from '../data/bundles';
 import { FULL_RATE_GROUPS } from '../data/services';
 import { SITE_CONFIG } from '../data/siteConfig';
@@ -19,7 +19,7 @@ export default function PricingSection() {
   return (
     <section
       id="pricing"
-      className="scroll-mt-20 border-b border-hairline bg-paper"
+      className="border-b border-hairline bg-paper"
     >
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -38,7 +38,7 @@ export default function PricingSection() {
             className="btn-press inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-[#C9C2B5] bg-white px-4 text-sm font-semibold text-ink hover:bg-stoneband sm:self-auto"
           >
             <span>Not sure yet? Build a quote</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
 
@@ -64,7 +64,7 @@ export default function PricingSection() {
                 }`}
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start justify-between gap-3 lg:min-h-[3.5rem]">
                     <h3
                       className={`font-display text-xl font-bold tracking-tight ${
                         isFeatured ? 'text-paper' : 'text-ink'

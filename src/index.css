@@ -24,7 +24,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--nav-h) + 20px);
+    scroll-padding-top: var(--nav-h);
     background-color: var(--paper);
     color: var(--ink);
     scrollbar-color: #b8b1a3 var(--paper);

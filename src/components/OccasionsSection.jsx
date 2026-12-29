@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  ArrowUp,
   ArrowUpRight,
   CalendarDays,
   Check,
@@ -113,7 +114,7 @@ export default function OccasionsSection() {
   );
 
   return (
-    <section id="occasions" className="scroll-mt-20 border-b border-hairline bg-ochre-50">
+    <section id="occasions" className="border-b border-hairline bg-ochre-50">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="min-w-0 lg:col-span-7">
@@ -142,7 +143,7 @@ export default function OccasionsSection() {
                 className="btn-press inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#C9C2B5] bg-white px-5 text-sm font-semibold text-ink hover:bg-stoneband sm:w-auto"
               >
                 <span>See core services</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUp className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 

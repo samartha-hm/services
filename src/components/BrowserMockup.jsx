@@ -25,7 +25,7 @@ export default function BrowserMockup({
         </span>
 
         <span
-          className={`ml-1 flex min-w-0 flex-1 items-center truncate rounded-md px-2.5 py-1 font-mono text-[11px] leading-relaxed ${
+          className={`ml-1 block min-w-0 flex-1 truncate rounded-md px-2.5 py-1 font-mono text-[11px] leading-relaxed ${
             isDark
               ? 'bg-black/25 text-paper/70'
               : 'bg-white text-muted ring-1 ring-black/5'

@@ -229,7 +229,7 @@ export default function QuoteEstimator({ preset }) {
     : 'No services selected yet.';
 
   return (
-    <section id="quote" className="scroll-mt-20 border-b border-hairline bg-[#EFEBE2]">
+    <section id="quote" className="border-b border-hairline bg-[#EFEBE2]">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">

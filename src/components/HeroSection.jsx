@@ -69,7 +69,7 @@ export default function HeroSection() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800 sm:min-h-0"
+              className="ml-1 inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800 sm:min-h-0"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>WhatsApp {SITE_CONFIG.whatsappDisplay}</span>
@@ -84,7 +84,17 @@ export default function HeroSection() {
               aria-hidden="true"
             />
 
-            <div className="relative flex justify-center px-6 pb-4 pt-3 sm:px-8">
+            <div className="relative mb-2 flex justify-center">
+              <p
+                className="hero-fade inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-3.5 py-1.5 text-xs font-semibold text-ink shadow-card"
+                style={{ animationDelay: '720ms' }}
+              >
+                <span className="inline-flex h-2 w-2 rounded-full bg-forest-600" aria-hidden="true" />
+                <span>Live · {featuredWork.title}</span>
+              </p>
+            </div>
+
+            <div className="relative flex justify-center px-6 pb-4 pt-1 sm:px-8">
               <a
                 href={featuredWork.liveUrl}
                 target="_blank"
@@ -99,14 +109,6 @@ export default function HeroSection() {
                 />
               </a>
             </div>
-
-            <p
-              className="hero-fade absolute right-0 top-7 z-10 inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-3 py-2 text-xs font-semibold text-ink shadow-card sm:right-2 sm:top-9 sm:px-3.5"
-              style={{ animationDelay: '800ms' }}
-            >
-              <span className="inline-flex h-2 w-2 rounded-full bg-forest-600" aria-hidden="true" />
-              <span>Live · {featuredWork.title}</span>
-            </p>
 
             <a
               href={featuredWork.liveUrl}
