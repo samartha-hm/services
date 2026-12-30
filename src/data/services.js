@@ -103,7 +103,7 @@ export const FULL_RATE_GROUPS = [
       },
       {
         name: 'Multi-Page Authority Site (5 Pages)',
-        detail: 'Est. 7–10 days · Technical SEO tags & analytics setup',
+        detail: 'Est. 7–10 days · Technical SEO tags & search-ready pages',
         price: '₹22,999',
       },
       {

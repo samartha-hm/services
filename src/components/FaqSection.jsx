@@ -46,7 +46,7 @@ export default function FaqSection() {
                 className="btn-press mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-4 text-sm font-semibold text-white hover:bg-forest-800 sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Ask on WhatsApp</span>
+                <span>Ask your question on WhatsApp</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

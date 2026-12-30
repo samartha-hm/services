@@ -41,7 +41,7 @@ export const QUOTE_GROUPS = [
       {
         id: 'web-multipage',
         name: 'Multi-Page Authority Site (5 pages)',
-        detail: 'Est. 7–10 days · SEO metadata & analytics setup',
+        detail: 'Est. 7–10 days · SEO metadata & search-ready pages',
         price: 22999,
         period: 'one-time',
       },

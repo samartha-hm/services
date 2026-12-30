@@ -63,16 +63,16 @@ export default function HeroSection() {
             </a>
           </div>
 
-          <p className="mt-3 text-sm text-muted">
-            Prefer to talk first?{' '}
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-muted">
+            <span>Free estimate · no sign-up.</span>
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-1 inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800 sm:min-h-0"
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800 sm:min-h-0"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>WhatsApp {SITE_CONFIG.whatsappDisplay}</span>
+              <span>Or WhatsApp {SITE_CONFIG.whatsappDisplay}</span>
             </a>
           </p>
         </div>
@@ -154,6 +154,8 @@ export default function HeroSection() {
           </dl>
           <p className="mt-4 text-xs leading-relaxed text-muted">
             Mon–Sat · 10 AM–8 PM IST · India &amp; worldwide, remote
+            <br />
+            Scope and fixed price confirmed in writing before work starts.
           </p>
         </div>
       </div>

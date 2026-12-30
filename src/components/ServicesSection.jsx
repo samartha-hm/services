@@ -211,7 +211,7 @@ export default function ServicesSection({ onAddToQuote }) {
                           }
                           className="btn-press inline-flex min-h-[46px] w-full items-center justify-center rounded-xl bg-forest-700 px-5 text-sm font-semibold text-white hover:bg-forest-800 sm:w-auto"
                         >
-                          Add to quote
+                          Add to quote &amp; see total
                         </a>
                         <a
                           href={enquiryHref}

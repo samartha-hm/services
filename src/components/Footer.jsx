@@ -6,6 +6,7 @@ import BrandMark from './BrandMark';
 const FOOTER_LINKS = [
   { href: '#work', label: 'Work' },
   { href: '#services', label: 'Services' },
+  { href: '#story', label: 'Story' },
   { href: '#occasions', label: 'Occasions' },
   { href: '#quote', label: 'Build a quote' },
   { href: '#pricing', label: 'Pricing' },

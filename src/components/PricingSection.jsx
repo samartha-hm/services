@@ -161,7 +161,7 @@ export default function PricingSection() {
                       : 'border border-[#C9C2B5] bg-white text-ink hover:bg-stoneband'
                   }`}
                 >
-                  <span>Enquire on WhatsApp</span>
+                  <span>Get this bundle on WhatsApp</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </article>
