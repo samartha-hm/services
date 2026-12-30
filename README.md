@@ -24,7 +24,7 @@ All brand copy, contact details, prices, and portfolio entries live under `src/d
 7. **FAQ (`src/data/faqs.js`)**
    - Edit `FAQS`; keep answers in sync with the `FAQPage` JSON-LD in `index.html` and the FAQ summary in `public/llms.txt`.
 
-Static assets live in `public/`: `favicon.svg`, `apple-touch-icon.png`, `og-image.png` (1200×630), `llms.txt`, `robots.txt`, `sitemap.xml`, and self-hosted fonts in `public/fonts/` (Bricolage Grotesque, Onest, JetBrains Mono — latin + latin-ext for the ₹ sign).
+Static assets live in `public/`: `_headers` (Cloudflare Pages cache + security headers), `.nojekyll` (GitHub Pages), `favicon.svg`, `apple-touch-icon.png`, `og-image.png` (1200×630), `llms.txt`, `robots.txt`, `sitemap.xml`, and self-hosted fonts in `public/fonts/` (Bricolage Grotesque, Onest, JetBrains Mono — latin + latin-ext for the ₹ sign).
 
 ## Local Development & Verification
 
@@ -37,6 +37,7 @@ npm run preview
 
 Preview runs at `http://localhost:5173`. Verify both Desktop (`1440x900`) and Mobile (`375x812`) layouts before deploying.
 
-## GitHub Pages Deployment
+## Deployment (Cloudflare Pages & GitHub Pages)
 
-The repository includes `public/.nojekyll`, `vite.config.js` (`base: './'`), and `.github/workflows/deploy.yml`. Ensure **Settings → Pages → Source** is set to **GitHub Actions** on `https://github.com/samartha-hm/services` so pushes to `main` deploy automatically to `https://samartha-hm.github.io/services/`.
+- **Primary (Cloudflare Pages):** Project `sarga` live at `https://sarga-2rq.pages.dev/` (canonical/OG/sitemap URLs point here). Static response headers for caching and security are configured in `public/_headers`. Note: direct-upload deployments do not auto-run on `git push` unless connected to Git in the Cloudflare Dashboard or automated via GitHub Actions.
+- **Mirror (GitHub Pages):** The repository includes `public/.nojekyll`, `vite.config.js` (`base: './'`), and `.github/workflows/deploy.yml`. With **Settings → Pages → Source** set to **GitHub Actions** on `https://github.com/samartha-hm/services`, pushes to `main` deploy automatically to `https://samartha-hm.github.io/services/`.

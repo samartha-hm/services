@@ -6,7 +6,7 @@ Sarga is a full-service remote digital studio based in India, working with busin
 
 ## Contact
 
-- [Website](https://samartha-hm.github.io/services/): Services, bundles, quick quote estimator, individual starting rates, occasion invites and live work
+- [Website](https://sarga-2rq.pages.dev/): Services, bundles, quick quote estimator, individual starting rates, occasion invites and live work (mirror: https://samartha-hm.github.io/services/)
 - WhatsApp & Phone: +91 80733 39032
 - Email: samarth.h.m.gadikal@gmail.com
 

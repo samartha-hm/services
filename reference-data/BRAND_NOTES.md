@@ -49,7 +49,7 @@ Each service is a new chapter in the same story, created **under one roof**.
 - **WhatsApp & Direct Phone:** `+91 80733 39032` (`918073339032`)
 - **Email:** `samarth.h.m.gadikal@gmail.com`
 - **Availability:** `Mon – Sat, 10:00 AM – 8:00 PM IST · Working with clients worldwide`
-- **Live site:** https://samartha-hm.github.io/services/
+- **Live site:** https://sarga-2rq.pages.dev/ *(GitHub Pages mirror: https://samartha-hm.github.io/services/)*
 - **Repository (`main`):** https://github.com/samartha-hm/services
 
 ## Visual identity

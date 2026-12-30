@@ -1,6 +1,6 @@
 # Sarga — Pricing Breakdown & Sales Playbook
 
-> **Live Website:** `https://samartha-hm.github.io/services/`  
+> **Live Website:** `https://sarga-2rq.pages.dev/` (mirror: `https://samartha-hm.github.io/services/`)  
 > **WhatsApp & Direct Phone:** `+91 80733 39032`  
 > **Email:** `samarth.h.m.gadikal@gmail.com`  
 > **Working Hours:** `Mon – Sat, 10:00 AM – 8:00 PM IST · Working with clients worldwide`  
@@ -116,7 +116,7 @@
 > It includes searchable menu filtering, live open/closed timings, item preferences, and a WhatsApp order tray with zero third-party app commissions.  
 > We also handle Logos, Posters, Reels editing, and Social Media if you want everything under one roof.
 >
-> Packages & transparent pricing: https://samartha-hm.github.io/services/  
+> Packages & transparent pricing: https://sarga-2rq.pages.dev/  
 > Let me know if you’d like a quick quote for [Business Name]!
 
 ### B. Creator / Coach / YouTube Channel Pitch (Reels & Thumbnails)
@@ -126,13 +126,13 @@
 > - Long-Form YouTube Edit (up to 15 min) + Free Thumbnail: ₹2,999 (4/mo pack: ₹10,999/mo)
 > - Single Thumbnail / Poster: ₹599 (Pack of 5: ₹2,499)
 >
-> Full details: https://samartha-hm.github.io/services/  
+> Full details: https://sarga-2rq.pages.dev/  
 > Reply with a raw clip link if you’d like to start with one test edit.
 
 ### C. Sending Your Showcase After a Call or Inquiry
 > Hi [Name], great speaking with you!  
 > Here is our services page with clear INR pricing across **Web Development, Social Media, Graphic Design, Video Editing, and invites & event pages for every occasion**:
-> https://samartha-hm.github.io/services/
+> https://sarga-2rq.pages.dev/
 >
 > Treat the listed prices as starting points, not final verdicts — tell me your idea and the budget in your head, and I’ll suggest what fits and what to trim.
 >
@@ -152,7 +152,7 @@
 > - An event website with schedule, maps & WhatsApp RSVP from ₹7,999
 >
 > We also edit celebration and function reels from ₹899, and make matching posters, stickers and highlight films. Business launches, conferences and corporate events are welcome too.  
-> Delivered remotely, anywhere in the world. Full pricing: https://samartha-hm.github.io/services/  
+> Delivered remotely, anywhere in the world. Full pricing: https://sarga-2rq.pages.dev/  
 > Share your event, date, city/country, language and a reference you like, and I’ll confirm the exact quote!
 
 ---

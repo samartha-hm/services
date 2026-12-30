@@ -3,7 +3,7 @@
 ## 1. Purpose
 Clean, calm **Light Editorial Services Showcase** for prospective clients in India and worldwide (cafes, local businesses, creators, startups, families & event planners) to immediately understand our 4 core services plus occasions work (**invites, videos & event pages for every occasion — weddings, birthdays, celebrations, corporate events**), see transparent profit-balanced INR pricing & packages, inspect live work (**Pradya Cafe House**), and reach out directly via WhatsApp, phone, or email.
 
-- **Live Website:** [https://samartha-hm.github.io/services/](https://samartha-hm.github.io/services/)
+- **Live Website:** [https://sarga-2rq.pages.dev/](https://sarga-2rq.pages.dev/) *(GitHub Pages mirror: [https://samartha-hm.github.io/services/](https://samartha-hm.github.io/services/))*
 - **Repository (`main`):** [https://github.com/samartha-hm/services](https://github.com/samartha-hm/services)
 
 ---

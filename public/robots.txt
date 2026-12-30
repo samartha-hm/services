@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://samartha-hm.github.io/services/sitemap.xml
+Sitemap: https://sarga-2rq.pages.dev/sitemap.xml
