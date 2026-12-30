@@ -39,5 +39,5 @@ Preview runs at `http://localhost:5173`. Verify both Desktop (`1440x900`) and Mo
 
 ## Deployment (Cloudflare Pages & GitHub Pages)
 
-- **Primary (Cloudflare Pages):** Project `sarga` live at `https://sarga-2rq.pages.dev/` (canonical/OG/sitemap URLs point here). Static response headers for caching and security are configured in `public/_headers`. Note: direct-upload deployments do not auto-run on `git push` unless connected to Git in the Cloudflare Dashboard or automated via GitHub Actions.
+- **Primary (Cloudflare Pages):** Project `sargastudio` live at `https://sargastudio.pages.dev/` (canonical/OG/sitemap URLs point here). Static response headers for caching and security are configured in `public/_headers`. Note: direct-upload deployments do not auto-run on `git push` unless connected to Git in the Cloudflare Dashboard or automated via GitHub Actions.
 - **Mirror (GitHub Pages):** The repository includes `public/.nojekyll`, `vite.config.js` (`base: './'`), and `.github/workflows/deploy.yml`. With **Settings → Pages → Source** set to **GitHub Actions** on `https://github.com/samartha-hm/services`, pushes to `main` deploy automatically to `https://samartha-hm.github.io/services/`.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sarga-2rq.pages.dev/sitemap.xml
+Sitemap: https://sargastudio.pages.dev/sitemap.xml
