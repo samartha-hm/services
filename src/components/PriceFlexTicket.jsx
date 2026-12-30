@@ -86,7 +86,7 @@ export default function PriceFlexTicket() {
             href="#quote"
             className="inline-flex min-h-[44px] items-center justify-center text-xs font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800"
           >
-            Or build a quote first
+            Or get a free quote first
           </a>
         </div>
 

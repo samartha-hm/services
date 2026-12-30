@@ -15,20 +15,26 @@ export default function HeroSection() {
     <section id="top" className="relative overflow-hidden border-b border-hairline">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 px-5 pb-16 pt-9 sm:px-6 sm:pb-20 sm:pt-14 lg:grid-cols-12 lg:gap-x-10 lg:pb-24 lg:pt-20">
         <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1">
-          <h1 className="font-display text-[2.1rem] font-bold leading-[1.02] tracking-[-0.035em] text-ink min-[390px]:text-[2.3rem] sm:text-5xl lg:text-[3.3rem] xl:text-[3.85rem]">
+          <p
+            className="hero-fade font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-forest-700"
+            style={{ animationDelay: '20ms' }}
+          >
+            Websites · Social Media · Graphic Design · Video Editing
+          </p>
+          <h1 className="mt-3 font-display text-[2.1rem] font-bold leading-[1.02] tracking-[-0.035em] text-ink min-[390px]:text-[2.3rem] sm:text-5xl lg:text-[3.3rem] xl:text-[3.85rem]">
             <span className="block overflow-hidden pb-1">
-              <span className="hero-rise block" style={{ animationDelay: '40ms' }}>
-                Everything digital
+              <span className="hero-rise block" style={{ animationDelay: '60ms' }}>
+                Turn attention
               </span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span className="hero-rise block" style={{ animationDelay: '120ms' }}>
-                your business needs
+              <span className="hero-rise block" style={{ animationDelay: '140ms' }}>
+                into orders.
               </span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span className="hero-rise block" style={{ animationDelay: '200ms' }}>
-                to grow.
+              <span className="hero-rise block text-forest-700" style={{ animationDelay: '220ms' }}>
+                Under one roof.
               </span>
             </span>
           </h1>
@@ -37,9 +43,9 @@ export default function HeroSection() {
             className="hero-fade mt-5 max-w-[54ch] text-base leading-relaxed text-muted sm:mt-6 sm:text-lg"
             style={{ animationDelay: '320ms' }}
           >
-            {SITE_CONFIG.studioName} builds the website, runs the social media, designs the
-            graphics, and edits the videos that turn attention into real enquiries — without
-            juggling four freelancers.
+            {SITE_CONFIG.studioName} builds the website, runs your social media, designs the
+            graphics, and edits the videos — one accountable studio for every digital chapter,
+            without juggling four freelancers.
           </p>
         </div>
 
@@ -52,7 +58,7 @@ export default function HeroSection() {
               href="#quote"
               className="btn-press inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-6 text-sm font-semibold text-white hover:bg-forest-800 sm:w-auto sm:flex-1 lg:flex-none"
             >
-              <span>Build your quote</span>
+              <span>Get a free quote</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
@@ -64,7 +70,7 @@ export default function HeroSection() {
           </div>
 
           <p className="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-muted">
-            <span>Free estimate · no sign-up.</span>
+            <span>Free estimate · no sign-up · no payment now.</span>
             <a
               href={whatsappHref}
               target="_blank"
@@ -155,7 +161,7 @@ export default function HeroSection() {
           <p className="mt-4 text-xs leading-relaxed text-muted">
             Mon–Sat · 10 AM–8 PM IST · India &amp; worldwide, remote
             <br />
-            Scope and fixed price confirmed in writing before work starts.
+            Scope and fixed price confirmed in writing before work starts — no hidden costs.
           </p>
         </div>
       </div>

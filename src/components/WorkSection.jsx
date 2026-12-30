@@ -18,7 +18,10 @@ export default function WorkSection({ onAddToQuote }) {
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="min-w-0 lg:col-span-8">
-            <h2 className="max-w-3xl font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-paper sm:text-4xl lg:text-[2.85rem]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ochre-300">
+              Live client work · open it yourself
+            </p>
+            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-paper sm:text-4xl lg:text-[2.85rem]">
               A cafe website that takes orders straight to WhatsApp.
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/70">
@@ -124,7 +127,7 @@ export default function WorkSection({ onAddToQuote }) {
                 onClick={() => onAddToQuote?.('web', 'web-order')}
                 className="btn-press inline-flex min-h-[46px] w-full items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-paper hover:bg-white/10"
               >
-                Build something like this
+                Get a website like this
               </a>
             </div>
           </div>

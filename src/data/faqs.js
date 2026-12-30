@@ -12,7 +12,7 @@ export const FAQS = [
   {
     question: 'How do revisions work?',
     answer:
-      'Packages include 2 structured revision rounds (1 round on single items under ₹1,000). We collect all your feedback in one pass per round so changes stay quick and focused. Extra rounds are quoted upfront, never added as a surprise.',
+      'Packages include 2 structured revision rounds (1 round on single items under ₹1,000), so we refine it together before handover. We collect all your feedback in one pass per round so changes stay quick and focused. For websites and brand kits, you see a live preview before final handover and the balance is due only on preview approval. Extra rounds are quoted upfront, never added as a surprise.',
   },
   {
     question: 'Do you work with clients outside India?',

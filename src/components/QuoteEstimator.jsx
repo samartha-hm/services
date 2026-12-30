@@ -234,12 +234,12 @@ export default function QuoteEstimator({ preset }) {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.6rem]">
-              Build your quote in a few taps.
+              Get a free quote in a few taps.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
               Pick one option per service — skip anything you don&apos;t need yet. The total
-              updates live, and one tap sends your selection to WhatsApp for confirmation. No
-              sign-up needed.
+              updates live, and one tap sends your selection to WhatsApp so we can confirm the
+              scope and exact price. Free, no sign-up, no payment now.
             </p>
           </div>
 
@@ -438,7 +438,7 @@ export default function QuoteEstimator({ preset }) {
                       hasItems ? 'text-ochre-300' : 'text-paper/65'
                     }`}
                   >
-                    {hasItems ? 'Ready to send on WhatsApp.' : 'Pick a service to get started.'}
+                    {hasItems ? 'Ready to send — free, no obligation.' : 'Pick a service to get started.'}
                   </p>
                 </div>
                 <button
@@ -590,9 +590,9 @@ export default function QuoteEstimator({ preset }) {
               </a>
 
               <p className="mt-3 text-xs leading-relaxed text-paper/70">
-                These are starting rates in INR — a starting point, not a final verdict. We can
-                tune the scope to your budget and confirm everything in writing on WhatsApp before
-                work starts.
+                No payment now. These are starting rates in INR — a starting point, not a final
+                verdict. We can tune the scope to your budget and confirm everything in writing on
+                WhatsApp before work starts.
               </p>
 
               <p className="sr-only" role="status" aria-live="polite">

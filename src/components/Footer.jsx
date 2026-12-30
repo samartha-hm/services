@@ -8,7 +8,7 @@ const FOOTER_LINKS = [
   { href: '#services', label: 'Services' },
   { href: '#story', label: 'Story' },
   { href: '#occasions', label: 'Occasions' },
-  { href: '#quote', label: 'Build a quote' },
+  { href: '#quote', label: 'Free quote' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },

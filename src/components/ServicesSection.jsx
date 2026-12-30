@@ -44,11 +44,11 @@ export default function ServicesSection({ onAddToQuote }) {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.6rem]">
-              One studio for all of it.
+              Four services. One accountable studio.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
-              Skip the four-freelancer juggling act. Pick the single service you need today, or
-              combine them into one clear plan.
+              Skip the four-freelancer juggling act. Pick the single service you need today — or
+              combine them into one clear plan with one point of contact.
             </p>
           </div>
           <a
@@ -137,7 +137,7 @@ export default function ServicesSection({ onAddToQuote }) {
                 href="#quote"
                 className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-forest-700 underline underline-offset-4 transition-colors hover:text-forest-800"
               >
-                <span>Build a combined quote</span>
+                <span>Get a combined quote</span>
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

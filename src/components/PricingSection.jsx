@@ -8,6 +8,7 @@ import { buildWhatsAppUrl, formatINR } from '../utils/links';
 import PriceFlexTicket from './PriceFlexTicket';
 
 const PACKAGE_INCLUDES = [
+  'No payment needed to get a quote',
   'Clear scope & timeline before starting',
   '2 structured revision rounds',
   'Live preview before final handover',
@@ -37,7 +38,7 @@ export default function PricingSection() {
             href="#quote"
             className="btn-press inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-[#C9C2B5] bg-white px-4 text-sm font-semibold text-ink hover:bg-stoneband sm:self-auto"
           >
-            <span>Not sure yet? Build a quote</span>
+            <span>Not sure yet? Get a free quote</span>
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>

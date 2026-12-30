@@ -788,7 +788,7 @@ function StaticChapters() {
                         href="#quote"
                         className="btn-press inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-ochre-300 px-6 text-sm font-semibold text-forest-950 hover:bg-ochre-200 sm:w-auto sm:flex-1"
                       >
-                        <span>Build your quote</span>
+                        <span>Get a free quote</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </a>
                       <a
@@ -913,10 +913,16 @@ export default function ChapterScroll() {
       raf = window.requestAnimationFrame(tick);
     };
 
-    const stop = () => {
+    const stop = (settle = false) => {
       visible = false;
       if (raf) window.cancelAnimationFrame(raf);
       raf = 0;
+      // Snap the stage to its resting state so off-screen text never stays
+      // half-faded (or active) after skipping quickly past the section.
+      if (settle && sectionRef.current) {
+        measureRange();
+        render(readGoal());
+      }
     };
 
     const onResize = () => {
@@ -936,7 +942,7 @@ export default function ChapterScroll() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) start();
-          else stop();
+          else stop(true);
         });
       },
       { rootMargin: '15% 0px' }
@@ -1037,7 +1043,7 @@ export default function ChapterScroll() {
                             href="#quote"
                             className="btn-press inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-ochre-300 px-6 text-sm font-semibold text-forest-950 hover:bg-ochre-200 sm:w-auto sm:flex-1"
                           >
-                            <span>Build your quote</span>
+                            <span>Get a free quote</span>
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
                           </a>
                           <a

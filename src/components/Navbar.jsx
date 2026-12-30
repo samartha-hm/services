@@ -150,7 +150,7 @@ export default function Navbar() {
             href="#quote"
             className="btn-press hidden min-h-[44px] items-center gap-1.5 rounded-xl bg-forest-700 px-4 text-sm font-semibold text-white hover:bg-forest-800 sm:inline-flex"
           >
-            <span>Build a quote</span>
+            <span>Get a free quote</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
 
@@ -210,7 +210,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 className="btn-press inline-flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-xl bg-forest-700 px-4 text-sm font-semibold text-white hover:bg-forest-800"
               >
-                <span>Build a quote</span>
+                <span>Get a free quote</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a

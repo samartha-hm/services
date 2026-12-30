@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Clock, Mail, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Clock, Mail, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { buildWhatsAppUrl } from '../utils/links';
 
@@ -13,7 +13,8 @@ const PROCESS_STEPS = [
   },
   {
     title: 'Review a working preview',
-    detail: 'See the real build before final handover — with structured revision rounds included.',
+    detail:
+      'See the real build before final handover — 2 structured revision rounds included, and the balance is due only on preview approval for websites and brand kits.',
   },
 ];
 
@@ -32,8 +33,8 @@ export default function ContactSection() {
               Tell us what you&apos;re building.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-paper/70 sm:text-lg">
-              Send a WhatsApp message with your business and what you need. We&apos;ll reply with a
-              clear scope, timeline and price — no obligation.
+              Send a WhatsApp message with your business and what you need. We&apos;ll reply during
+              working hours with a clear scope, timeline and price — no obligation, no payment now.
             </p>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-paper/60">
               Independent studio — you talk directly with the person doing the work. No account
@@ -113,6 +114,14 @@ export default function ContactSection() {
               <span>{SITE_CONFIG.availabilityNote}</span>
             </p>
 
+            <p className="mt-3 flex items-start gap-2.5 text-xs leading-relaxed text-paper/75">
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ochre-300" aria-hidden="true" />
+              <span>
+                <span className="font-semibold text-paper">No payment to get a quote.</span> Fixed
+                scope &amp; price in writing · 2 structured revision rounds included.
+              </span>
+            </p>
+
             <p className="mt-3 text-xs leading-relaxed text-paper/65">
               Serving businesses, creators and families in India and worldwide — everything
               remote. Websites, social media, graphic design, video editing and event invites
@@ -142,7 +151,7 @@ export default function ContactSection() {
               href="#quote"
               className="mt-7 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-ochre-300 underline underline-offset-4 transition-colors hover:text-ochre-200"
             >
-              <span>Want a number first? Build a quick estimate</span>
+              <span>Want a number first? Get a free estimate</span>
               <ArrowUp className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
